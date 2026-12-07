@@ -70,3 +70,5 @@ html[data-theme="dark"] .account-popover,html[data-theme="dark"] .notification-p
 .credit-heart{color:#e58b91}
 @media(max-width:700px){.account-popover,.notification-popover{right:12px;top:58px}.page-footer{gap:10px;flex-wrap:wrap}.footer-credit{font-size:8px}}
 html[data-theme="light"] body{background:#f5f7fb;color:#202a36}
+
+.date-button{cursor:pointer;font-family:inherit}.date-label{display:grid;gap:8px;color:var(--muted);font-size:11px;margin-bottom:14px}.date-label input{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.05);color:inherit;font:inherit}.clear-date{margin:12px auto 0;justify-content:center}.date-modal{max-width:380px}
