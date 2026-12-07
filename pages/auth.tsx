@@ -23,17 +23,17 @@ export default function Auth() {
   }
   return <main className="auth-shell">
     <div className="auth-glow glow-a"/><div className="auth-glow glow-b"/>
-    <nav className="auth-nav"><a className="brand" href="#"><span className="brand-mark">◒</span> moneta<span className="brand-dot">.</span></a><span className="secure"><ShieldCheck size={14}/> Private by design</span></nav>
+    <nav className="auth-nav"><a className="brand" href="#"><span className="brand-mark">◒</span> FinTrack<span className="brand-dot">.</span></a><span className="secure"><ShieldCheck size={14}/> Private by design</span></nav>
     <section className="auth-layout">
       <motion.div className="auth-copy" initial={{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{duration:.6}}>
         <div className="eyebrow"><Sparkles size={13}/> A calmer way to manage money</div>
         <h1>Your money,<br/><span>in better focus.</span></h1>
         <p>A thoughtful space for your everyday finances. See the whole picture, build better habits, and move with clarity.</p>
         <div className="auth-proof"><div className="proof-orbs"><i/><i/><i/></div><span>One clear view of what matters.</span></div>
-        <div className="auth-visual"><div className="visual-top"><span>YOUR FINANCIAL PICTURE</span><span className="live-dot">● LIVE</span></div><div className="visual-balance">₹ 84,260<span>+12.8% this month</span></div><div className="visual-bars"><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/></div><div className="visual-bottom"><span>01 — 12 MONTHS</span><span>MONETA OVERVIEW</span></div></div>
+        <div className="auth-visual"><div className="visual-top"><span>YOUR FINANCIAL PICTURE</span><span className="live-dot">● LIVE</span></div><div className="visual-balance">₹ 84,260<span>+12.8% this month</span></div><div className="visual-bars"><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/></div><div className="visual-bottom"><span>01 — 12 MONTHS</span><span>FINTRACK OVERVIEW</span></div></div>
       </motion.div>
       <motion.div className="auth-card" initial={{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{delay:.12,duration:.6}}>
-        <div className="auth-card-head"><span className="mini-label">WELCOME {mode==="signin"?"BACK":"ABOARD"}</span><h2>{mode==="signin"?"Sign in to Moneta":"Create your space"}</h2><p>{mode==="signin"?"Your financial overview is right where you left it.":"A little more clarity starts here."}</p></div>
+        <div className="auth-card-head"><span className="mini-label">WELCOME {mode==="signin"?"BACK":"ABOARD"}</span><h2>{mode==="signin"?"Sign in to FinTrack":"Create your space"}</h2><p>{mode==="signin"?"Your financial overview is right where you left it.":"A little more clarity starts here."}</p></div>
         <div className="auth-tabs"><button className={mode==="signin"?"selected":""} onClick={()=>setMode("signin")}>Sign in</button><button className={mode==="signup"?"selected":""} onClick={()=>setMode("signup")}>Create account</button></div>
         <form onSubmit={submit} className="auth-form">
           {mode==="signup"&&<label>Your name<input value={name} onChange={e=>setName(e.target.value)} placeholder="How should we call you?" required/></label>}
@@ -45,6 +45,6 @@ export default function Auth() {
         <p className="auth-terms">Your data is private to your account and protected by database-level access policies.</p>
       </motion.div>
     </section>
-    <footer className="auth-footer"><span>MONETA FINANCE · 2026</span><span>Clarity over complexity.</span></footer>
+    <footer className="auth-footer"><span>FINTRACK FINANCE · 2026</span><span>Clarity over complexity.</span></footer>
   </main>;
 }
