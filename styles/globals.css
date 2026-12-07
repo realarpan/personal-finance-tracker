@@ -72,3 +72,83 @@ html[data-theme="dark"] .account-popover,html[data-theme="dark"] .notification-p
 html[data-theme="light"] body{background:#f5f7fb;color:#202a36}
 
 .date-button{cursor:pointer;font-family:inherit}.date-label{display:grid;gap:8px;color:var(--muted);font-size:11px;margin-bottom:14px}.date-label input{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.05);color:inherit;font:inherit}.clear-date{margin:12px auto 0;justify-content:center}.date-modal{max-width:380px}
+
+
+/* Dark mode icon polish: remove bright white/pastel icon discs */
+html[data-theme="dark"] .icon-btn,
+html[data-theme="dark"] .top-avatar,
+html[data-theme="dark"] .date-chip,
+html[data-theme="dark"] .secondary-btn,
+html[data-theme="dark"] .stat-icon,
+html[data-theme="dark"] .category-symbol,
+html[data-theme="dark"] .tx-icon,
+html[data-theme="dark"] .empty-orb,
+html[data-theme="dark"] .workspace-avatar,
+html[data-theme="dark"] .user-avatar,
+html[data-theme="dark"] .delete-btn {
+  background: rgba(255,255,255,.035) !important;
+  border: 1px solid rgba(210,225,239,.09) !important;
+  color: #aebdca !important;
+  box-shadow: none !important;
+}
+html[data-theme="dark"] .icon-btn {
+  border-radius: 10px;
+  transition: background .18s ease, border-color .18s ease, color .18s ease, transform .18s ease;
+}
+html[data-theme="dark"] .icon-btn:hover,
+html[data-theme="dark"] .secondary-btn:hover,
+html[data-theme="dark"] .delete-btn:hover {
+  background: rgba(125,190,158,.13) !important;
+  border-color: rgba(125,190,158,.25) !important;
+  color: #b8e2ca !important;
+}
+html[data-theme="dark"] .balance-card .stat-icon {
+  background: rgba(255,255,255,.09) !important;
+  border-color: rgba(255,255,255,.08) !important;
+  color: #d4eadb !important;
+}
+html[data-theme="dark"] .tx-icon.income,
+html[data-theme="dark"] .stat-icon.green {
+  color: #91d4ad !important;
+  background: rgba(111,190,145,.09) !important;
+}
+html[data-theme="dark"] .tx-icon.expense,
+html[data-theme="dark"] .stat-icon.coral {
+  color: #e0a095 !important;
+  background: rgba(210,132,116,.09) !important;
+}
+html[data-theme="dark"] .stat-icon.violet,
+html[data-theme="dark"] .category-symbol.c2 {
+  color: #c2b6ed !important;
+  background: rgba(151,132,211,.10) !important;
+}
+html[data-theme="dark"] .category-symbol.c1 {
+  color: #e0a095 !important;
+  background: rgba(210,132,116,.09) !important;
+}
+html[data-theme="dark"] .category-symbol.c3 {
+  color: #dec58f !important;
+  background: rgba(197,166,107,.09) !important;
+}
+html[data-theme="dark"] .top-avatar,
+html[data-theme="dark"] .user-avatar,
+html[data-theme="dark"] .workspace-avatar {
+  border-radius: 50% !important;
+  background: rgba(125,190,158,.11) !important;
+  color: #a9dfbf !important;
+}
+html[data-theme="dark"] .empty-orb {
+  background: radial-gradient(circle at 35% 30%,rgba(125,190,158,.12),rgba(125,190,158,.035)) !important;
+  border-color: rgba(125,190,158,.10) !important;
+  color: #9bc9ad !important;
+}
+html[data-theme="dark"] .side-links a.active {
+  background: rgba(125,190,158,.09);
+}
+html[data-theme="dark"] .side-links a.active svg,
+html[data-theme="dark"] .side-links a svg {
+  color: #91a69a;
+}
+html[data-theme="dark"] .notification:after {
+  box-shadow: 0 0 0 2px #101720;
+}
