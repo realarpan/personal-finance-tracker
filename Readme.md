@@ -1,28 +1,28 @@
-# Personal Finance Tracker
+# Moneta — Personal Finance
 
-A simple web-based personal finance tracker built with Flask + SQLite.
+A private, responsive personal finance workspace built with Next.js, Supabase and Vercel.
 
-## Features
-- Add income and expenses
-- Dashboard with monthly income/expense line chart (last 12 months)
-- Expense breakdown by category (doughnut chart)
-- View, paginate, delete transactions
-- CSV import / export
+## Product
+- Secure email sign-up and sign-in with Supabase Auth
+- Personal dashboard with monthly income, expenses, net cash flow and savings rate
+- Six-month income vs expense chart and category breakdown
+- Transaction ledger with search, filters, delete and CSV export
+- Monthly category budgets with live spend tracking
+- Savings goals with contributions and progress
+- Responsive Apple-inspired soft-glass interface with motion and reduced-motion support
 
-## Tech
-- Python 3.10+
-- Flask
-- SQLAlchemy (SQLite)
-- Chart.js for charts
-- pandas for CSV import convenience
+## Stack
+- Next.js + React + TypeScript
+- Supabase Auth + PostgreSQL + Row Level Security
+- Recharts, Framer Motion, Lucide
+- Vercel Git deployments
 
-## Setup (local)
-```bash
-git clone <repo-url>
-cd personal-finance-tracker
-python -m venv venv
-source venv/bin/activate   # Windows: venv\Scripts\activate
-pip install -r requirements.txt
-export FLASK_APP=run.py
-export FLASK_ENV=development
-flask run
+## Environment
+Set these variables in Vercel for Production, Preview and Development:
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY` (Supabase publishable key)
+
+Database schema and per-user Row Level Security policies are managed in Supabase.
+
+## Deploy
+The repository is connected to Vercel. Pushes to `main` trigger deployments.
