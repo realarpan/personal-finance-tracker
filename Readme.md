@@ -1,4 +1,4 @@
-# Moneta — Personal Finance
+# FinTrack — Personal Finance
 
 A private, responsive personal finance workspace built with Next.js, Supabase and Vercel.
 
