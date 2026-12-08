@@ -23,7 +23,7 @@ export default function Auth() {
   }
   return <main className="auth-shell">
     <div className="auth-glow glow-a"/><div className="auth-glow glow-b"/>
-    <nav className="auth-nav"><a className="brand" href="#"><span className="brand-mark">◒</span> FinTrack<span className="brand-dot">.</span></a><span className="secure"><ShieldCheck size={14}/> Private by design</span></nav>
+    <nav className="auth-nav"><a className="brand" href="#"><span className="fintrack-symbol" aria-hidden="true"></span> FinTrack<span className="brand-dot">.</span></a><span className="secure"><ShieldCheck size={14}/> Private by design</span></nav>
     <section className="auth-layout">
       <motion.div className="auth-copy" initial={{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{duration:.6}}>
         <div className="eyebrow"><Sparkles size={13}/> A calmer way to manage money</div>
