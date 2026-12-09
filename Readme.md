@@ -26,3 +26,6 @@ Database schema and per-user Row Level Security policies are managed in Supabase
 
 ## Deploy
 The repository is connected to Vercel. Pushes to `main` trigger deployments.
+
+## Diagram
+[![Architecture diagram](https://gitdiagram.com/diagram-badge.svg)](https://gitdiagram.com/realarpan/personal-finance-tracker?utm_source=readme&utm_medium=badge)
