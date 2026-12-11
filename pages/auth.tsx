@@ -45,6 +45,11 @@ export default function Auth() {
         <p className="auth-terms">Your data is private to your account and protected by database-level access policies.</p>
       </motion.div>
     </section>
-    <footer className="auth-footer"><span>FINTRACK FINANCE · 2026</span><span>Clarity over complexity.</span></footer>
+    <footer className="auth-footer auth-signature">
+      <div className="auth-footer-brand"><a className="auth-footer-wordmark" href="/"><span className="fintrack-symbol" aria-hidden="true"></span><span>FinTrack<span>.</span></span></a><p>“A clearer view of every rupee.”</p></div>
+      <div className="auth-footer-note"><span className="auth-footer-heart">♥</span><span>Thoughtfully crafted by <strong>Arpan</strong></span></div>
+      <div className="auth-footer-links"><a href="https://github.com/realarpan" target="_blank" rel="noreferrer">Meet the creator</a><a href="https://github.com/realarpan/personal-finance-tracker" target="_blank" rel="noreferrer">Explore open source <ArrowUpRight size={13}/></a></div>
+      <div className="auth-footer-orb" aria-hidden="true"/>
+    </footer>
   </main>;
 }
