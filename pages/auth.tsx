@@ -1,6 +1,6 @@
 import { FormEvent, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Eye, EyeOff, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowUpRight, Code2, Eye, EyeOff, Globe2, ShieldCheck, Sparkles } from "lucide-react";
 import { supabase } from "../lib/supabase";
 
 export default function Auth() {
@@ -52,8 +52,8 @@ export default function Auth() {
       </a>
       <div className="auth-footer-credit"><span>Made with <span className="auth-footer-heart" aria-hidden="true">♥</span> by</span><strong>Arpan<span>.</span></strong></div>
       <nav className="auth-footer-links" aria-label="Creator links">
-        <a href="https://arpan.indevs.in/" target="_blank" rel="noreferrer"><span>Portfolio</span><ArrowUpRight size={17}/></a>
-        <a href="https://github.com/realarpan/personal-finance-tracker" target="_blank" rel="noreferrer"><span>Source code</span><ArrowUpRight size={17}/></a>
+        <a className="auth-footer-action" href="https://arpan.indevs.in/" target="_blank" rel="noreferrer"><span className="auth-link-icon"><Globe2 size={18}/></span><span className="auth-link-label">Portfolio</span><span className="auth-link-arrow"><ArrowUpRight size={16}/></span></a>
+        <a className="auth-footer-action" href="https://github.com/realarpan/personal-finance-tracker" target="_blank" rel="noreferrer"><span className="auth-link-icon"><Code2 size={18}/></span><span className="auth-link-label">Source code</span><span className="auth-link-arrow"><ArrowUpRight size={16}/></span></a>
       </nav>
       <div className="auth-footer-orb" aria-hidden="true"/>
     </footer>
