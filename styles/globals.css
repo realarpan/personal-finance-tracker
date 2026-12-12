@@ -816,3 +816,20 @@ body{transition:background-color .18s ease,color .18s ease}
 .app-shell,.main-area{background:transparent;min-height:100vh}
 .page-wrap{min-height:calc(100vh - 70px)}
 .sidebar .workspace-switch{display:none!important}
+
+
+/* Clear, compact return navigation in section sidebars */
+.sidebar .back-overview{
+  display:flex!important;align-items:center;justify-content:flex-start;gap:11px;
+  width:100%;min-height:48px;padding:0 15px!important;
+  border:1px solid rgba(126,176,142,.18);border-radius:14px;
+  background:linear-gradient(110deg,rgba(117,177,136,.11),rgba(255,255,255,.025));
+  color:#b9d9c2!important;font-size:13px!important;font-weight:700;letter-spacing:.05px;
+  text-decoration:none;transition:transform .2s,border-color .2s,background .2s,box-shadow .2s;
+}
+.sidebar .back-overview svg{flex:0 0 auto;color:#91c5a0;transition:transform .2s}
+.sidebar .back-overview:hover{transform:translateX(2px);border-color:rgba(145,213,163,.34);background:linear-gradient(110deg,rgba(117,177,136,.19),rgba(255,255,255,.045));box-shadow:0 8px 22px rgba(0,0,0,.12)}
+.sidebar .back-overview:hover svg{transform:translateX(-3px)}
+html:not([data-theme="dark"]) .sidebar .back-overview{color:#426d50!important;border-color:rgba(108,159,121,.22);background:linear-gradient(110deg,rgba(117,177,136,.12),rgba(255,255,255,.6))}
+html:not([data-theme="dark"]) .sidebar .back-overview svg{color:#5b956a}
+.sidebar .side-action:disabled,.account-popover .signout-row:disabled{opacity:.65;cursor:wait}
