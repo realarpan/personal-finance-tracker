@@ -46,19 +46,15 @@ export default function Auth() {
       </motion.div>
     </section>
     <footer className="auth-footer auth-signature">
-      <div className="auth-footer-brand">
-        <a className="auth-footer-wordmark" href="/"><span className="fintrack-symbol" aria-hidden="true"></span><span>FinTrack<span>.</span></span></a>
-        <p>“A clearer view of every rupee.”</p>
-      </div>
-      <div className="auth-footer-note">
-        <span className="auth-footer-made">MADE WITH <span className="auth-footer-heart">♥</span> BY</span>
-        <strong>Arpan<span>.</span></strong>
-        <small>Independent creator · 2026</small>
-      </div>
-      <div className="auth-footer-links">
-        <a href="https://github.com/realarpan" target="_blank" rel="noreferrer"><span>Meet the creator</span><ArrowUpRight size={17}/></a>
-        <a href="https://github.com/realarpan/personal-finance-tracker" target="_blank" rel="noreferrer"><span>Explore open source</span><ArrowUpRight size={17}/></a>
-      </div>
+      <a className="auth-footer-brand" href="/">
+        <span className="auth-footer-wordmark"><span className="fintrack-symbol" aria-hidden="true"></span><span>FinTrack<span>.</span></span></span>
+        <span className="auth-footer-tagline">Your money. In focus.</span>
+      </a>
+      <div className="auth-footer-credit"><span>Made with <span className="auth-footer-heart" aria-hidden="true">♥</span> by</span><strong>Arpan<span>.</span></strong></div>
+      <nav className="auth-footer-links" aria-label="Creator links">
+        <a href="https://arpan.indevs.in/" target="_blank" rel="noreferrer"><span>Portfolio</span><ArrowUpRight size={17}/></a>
+        <a href="https://github.com/realarpan/personal-finance-tracker" target="_blank" rel="noreferrer"><span>Source code</span><ArrowUpRight size={17}/></a>
+      </nav>
       <div className="auth-footer-orb" aria-hidden="true"/>
     </footer>
   </main>;
