@@ -1,9 +1,11 @@
 import { FormEvent, useState } from "react";
+import { useRouter } from "next/router";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Code2, Eye, EyeOff, Globe2, ShieldCheck, Sparkles } from "lucide-react";
 import { supabase } from "../lib/supabase";
 
 export default function Auth() {
+  const router = useRouter();
   const [mode,setMode] = useState<"signin"|"signup">("signin");
   const [email,setEmail] = useState(""); const [password,setPassword] = useState("");
   const [name,setName] = useState(""); const [show,setShow] = useState(false);
@@ -17,7 +19,7 @@ export default function Auth() {
         : await api.auth.signUp({email,password,options:{data:{name}}});
       if(result.error) throw result.error;
       if(mode === "signup" && !result.data.session) setMessage("Check your inbox to confirm your email, then sign in.");
-      else window.location.href = "/";
+      else await router.replace("/");
     } catch(err) { setMessage(err instanceof Error ? err.message : "Something went wrong."); }
     finally { setBusy(false); }
   }
