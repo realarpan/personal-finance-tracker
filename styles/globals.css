@@ -806,3 +806,13 @@ html[data-theme="dark"] .signature-bottom{color:#b1bdc9!important}
   .auth-copy>p{font-size:14px!important}
   .auth-terms{font-size:11px!important}
 }
+
+
+/* Keep the dark canvas painted during client-side route transitions */
+html,body,#__next{min-height:100%;background:#080b10}
+html[data-theme="light"],html[data-theme="light"] body,html[data-theme="light"] #__next{background:#f5f7fb}
+html[data-theme="dark"] body,html[data-theme="dark"] #__next{background:#080b10}
+body{transition:background-color .18s ease,color .18s ease}
+.app-shell,.main-area{background:transparent;min-height:100vh}
+.page-wrap{min-height:calc(100vh - 70px)}
+.sidebar .workspace-switch{display:none!important}
