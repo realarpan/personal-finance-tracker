@@ -430,3 +430,56 @@ html[data-theme="dark"] .auth-footer-links a:hover{background:rgba(124,194,148,.
   .auth-footer-brand p{font-size:13px}
   .auth-footer-links a{min-height:50px;font-size:14px}
 }
+
+
+/* Minimal FinTrack login signature — cleaner, quieter, more legible */
+.auth-signature{
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  align-items:center;
+  gap:clamp(18px,3vw,42px);
+  min-height:132px;
+  margin:22px 0 25px;
+  padding:23px clamp(22px,3.2vw,38px);
+  border:1px solid rgba(126,170,139,.24);
+  border-radius:24px;
+  background:linear-gradient(110deg,rgba(255,255,255,.76),rgba(241,248,243,.60) 58%,rgba(239,243,250,.68));
+  box-shadow:0 16px 48px rgba(31,59,40,.075),inset 0 1px 0 rgba(255,255,255,.88);
+  backdrop-filter:blur(28px) saturate(155%);
+  -webkit-backdrop-filter:blur(28px) saturate(155%);
+}
+.auth-footer-brand{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-decoration:none}
+.auth-footer-wordmark{display:inline-flex;align-items:center;gap:10px;color:#17251d;font:800 29px Inter,-apple-system,sans-serif;letter-spacing:-1.6px}
+.auth-footer-wordmark .fintrack-symbol{width:26px;height:26px;flex-basis:26px}
+.auth-footer-wordmark>span:last-child>span{color:#78b994}
+.auth-footer-tagline{padding-left:37px;color:#7f8e83;font-size:13px;font-weight:550;letter-spacing:.1px}
+.auth-footer-credit{display:flex;align-items:center;gap:8px;white-space:nowrap;color:#7e8b82;font-size:13px;font-weight:600}
+.auth-footer-credit>span{display:inline-flex;align-items:center;gap:5px}
+.auth-footer-credit strong{color:#23352a;font:800 23px Inter,-apple-system,sans-serif;letter-spacing:-1px}
+.auth-footer-credit strong span{color:#72b78e}
+.auth-footer-heart{display:inline!important;width:auto!important;height:auto!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#d47f89!important;font-size:17px!important;line-height:1!important}
+.auth-footer-links{display:flex;justify-content:flex-end;align-items:center;gap:9px}
+.auth-footer-links a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:43px;padding:0 13px;border:1px solid rgba(105,148,117,.19);border-radius:12px;background:rgba(255,255,255,.46);color:#4d795b;font-size:13px;font-weight:700;white-space:nowrap;transition:background .2s,border-color .2s,transform .2s}
+.auth-footer-links a:hover{transform:translateY(-2px);background:rgba(255,255,255,.86);border-color:rgba(105,166,121,.42)}
+.auth-footer-links a svg{width:16px;height:16px}
+.auth-footer-orb{width:330px;height:210px;right:19%;top:-160px;background:radial-gradient(circle,rgba(111,192,143,.18),rgba(138,160,210,.07) 55%,transparent 75%)}
+html[data-theme="dark"] .auth-signature{background:linear-gradient(110deg,rgba(19,34,29,.86),rgba(18,31,34,.78) 58%,rgba(23,29,42,.84));border-color:rgba(145,207,164,.15);box-shadow:0 20px 58px rgba(0,0,0,.27),inset 0 1px 0 rgba(255,255,255,.055)}
+html[data-theme="dark"] .auth-footer-wordmark{color:#f0f6f1}
+html[data-theme="dark"] .auth-footer-wordmark .fintrack-symbol:after{background:#14231f}
+html[data-theme="dark"] .auth-footer-tagline{color:#9eafa4}
+html[data-theme="dark"] .auth-footer-credit{color:#a1b2a7}
+html[data-theme="dark"] .auth-footer-credit strong{color:#edf5ef}
+html[data-theme="dark"] .auth-footer-links a{background:rgba(255,255,255,.045);border-color:rgba(181,220,193,.13);color:#b8e1c3}
+html[data-theme="dark"] .auth-footer-links a:hover{background:rgba(124,194,148,.11);border-color:rgba(143,213,164,.28)}
+@media(max-width:850px){
+  .auth-signature{grid-template-columns:1fr auto;gap:17px;padding:22px 24px}
+  .auth-footer-credit{grid-column:2;grid-row:1}
+  .auth-footer-links{grid-column:1/-1;justify-content:flex-start;padding-top:4px}
+}
+@media(max-width:520px){
+  .auth-signature{grid-template-columns:1fr;gap:15px;padding:21px 19px;margin:18px 0}
+  .auth-footer-credit{grid-column:auto;grid-row:auto}
+  .auth-footer-links{grid-column:auto;display:grid;grid-template-columns:1fr 1fr;justify-content:stretch;padding-top:2px}
+  .auth-footer-links a{min-height:45px;padding:0 9px;font-size:12px}
+  .auth-footer-wordmark{font-size:26px}
+}
