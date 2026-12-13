@@ -19,7 +19,7 @@ export default function Auth() {
         : await api.auth.signUp({email,password,options:{data:{name}}});
       if(result.error) throw result.error;
       if(mode === "signup" && !result.data.session) setMessage("Check your inbox to confirm your email, then sign in.");
-      else await router.replace("/");
+      else await router.replace("/dashboard");
     } catch(err) { setMessage(err instanceof Error ? err.message : "Something went wrong."); }
     finally { setBusy(false); }
   }
