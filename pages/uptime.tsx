@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { Activity, ArrowUpRight, CircleHelp, LockKeyhole, ReceiptText, Target, ShieldCheck, RefreshCw, Globe2, WalletCards } from "lucide-react";
+import { Activity, ArrowUpRight, RefreshCw, Globe2, LockKeyhole, ShieldCheck } from "lucide-react";
 
 type Monitor = {
   name: string;
@@ -9,23 +9,10 @@ type Monitor = {
   uptime7d: string | null;
   uptime30d: string | null;
 };
-type StatusData = {
-  configured: boolean;
-  updatedAt: string | null;
-  monitors: Monitor[];
-  error?: string;
-};
+type StatusData = { configured: boolean; updatedAt: string | null; monitors: Monitor[]; error?: string };
 
-const serviceRows = [
-  { name: "Transactions", detail: "Income and expense records", icon: ReceiptText },
-  { name: "Budgets", detail: "Monthly spending plans", icon: WalletCards },
-  { name: "Savings goals", detail: "Progress towards your targets", icon: Target },
-];
-
-function statusTone(status: Monitor["status"]) {
-  if (status === "up") return "good";
-  if (status === "down") return "bad";
-  return "muted";
+function tone(status: Monitor["status"]) {
+  return status === "up" ? "good" : status === "down" ? "bad" : "muted";
 }
 
 export default function Uptime() {
@@ -40,12 +27,7 @@ export default function Uptime() {
       setData(result);
       setLastRefresh(new Date());
     } catch {
-      setData({
-        configured: false,
-        updatedAt: null,
-        monitors: [],
-        error: "Couldn't reach the status service. Please try again.",
-      });
+      setData({ configured: false, updatedAt: null, monitors: [], error: "Status service is temporarily unreachable." });
     } finally {
       setLoading(false);
     }
@@ -58,106 +40,60 @@ export default function Uptime() {
   }, []);
 
   const overall = useMemo(() => {
-    if (!data?.configured || !data.monitors.length) return { label: "Monitoring unavailable", tone: "muted" };
-    if (data.monitors.some((item) => item.status === "down")) return { label: "Service disruption detected", tone: "bad" };
-    if (data.monitors.every((item) => item.status === "up")) return { label: "All monitored services operational", tone: "good" };
-    return { label: "Some checks need attention", tone: "muted" };
+    if (!data?.configured || !data.monitors.length) return { title: "Status unavailable", detail: "Waiting for monitor data", tone: "muted" };
+    if (data.monitors.some((m) => m.status === "down")) return { title: "Service disruption", detail: "We're detecting an issue with a monitored service.", tone: "bad" };
+    if (data.monitors.every((m) => m.status === "up")) return { title: "All systems operational", detail: "FinTrack is running normally.", tone: "good" };
+    return { title: "Checking services", detail: "Some monitors have not reported a healthy check yet.", tone: "muted" };
   }, [data]);
 
-  const refreshedLabel = lastRefresh
-    ? lastRefresh.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
-    : "Not yet";
+  const updated = lastRefresh ? lastRefresh.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "—";
 
   return (
-    <main className="ft-status-page">
+    <main className="ft-status-page ft-status-premium">
       <header className="ft-status-header">
         <nav className="ft-status-nav">
           <Link href="/" className="ft-status-brand"><span className="ft-status-mark">F</span><span>FinTrack<span className="ft-status-dot">.</span></span></Link>
-          <div className="ft-status-navlinks">
-            <Link href="/#features">Features</Link>
-            <Link href="/#faq">FAQs</Link>
-            <Link href="/uptime" aria-current="page" className="active">Status</Link>
-          </div>
-          <Link href="/auth" className="ft-status-account">Sign in <ArrowUpRight size={15}/></Link>
+          <div className="ft-status-navlinks"><Link href="/#features">Features</Link><Link href="/#faq">FAQs</Link><Link href="/uptime" className="active">Status</Link></div>
+          <Link href="/auth" className="ft-status-account">Open app <ArrowUpRight size={14}/></Link>
         </nav>
       </header>
 
-      <section className="ft-status-main">
-        <div className="ft-status-heading">
-          <div>
-            <div className="ft-status-eyebrow"><Activity size={14}/> FINTRACK SERVICE STATUS</div>
-            <h1>Service <em>health.</em></h1>
-            <p>Live availability updates for FinTrack, powered by independent monitoring.</p>
-          </div>
-          <div className="ft-status-refresh">
-            <span>LAST REFRESHED · {refreshedLabel}</span>
-            <button onClick={() => { setLoading(true); void loadStatus(); }} disabled={loading} aria-label="Refresh status"><RefreshCw size={15} className={loading ? "ft-status-spinning" : ""}/> Refresh</button>
-          </div>
+      <section className="ft-status-premium-main">
+        <div className="ft-status-premium-heading">
+          <div><span className="ft-status-eyebrow"><Activity size={13}/> FINTRACK SYSTEM STATUS</span><h1>Everything in <em>balance.</em></h1><p>A clear view of FinTrack service health.</p></div>
+          <button className="ft-status-refresh-button" onClick={() => { setLoading(true); void loadStatus(); }} disabled={loading}><RefreshCw size={14} className={loading ? "ft-status-spinning" : ""}/> Refresh</button>
         </div>
 
-        <section className="ft-status-overview">
-          <div className="ft-status-overview-top">
-            <div className="ft-status-pulse"><Activity size={19}/></div>
-            <div className="ft-status-overview-copy">
-              <span className="ft-status-label">CURRENT SERVICE STATE</span>
-              <h2>{loading && !data ? "Checking FinTrack services…" : overall.label}</h2>
-              <p>{data?.error ?? (data?.configured ? "Status is retrieved directly from UptimeRobot. Checks refresh automatically every minute." : "Live monitoring is waiting for its private API credentials to be added in Vercel.")}</p>
-            </div>
-            <span className={"ft-status-pill " + overall.tone}><span/>{loading && !data ? "Checking" : overall.label}</span>
+        <section className={"ft-status-hero-card " + overall.tone}>
+          <div className="ft-status-hero-orb"/>
+          <div className="ft-status-hero-content">
+            <div className={"ft-status-live-indicator " + overall.tone}><span/>{loading && !data ? "CHECKING" : overall.tone === "good" ? "LIVE STATUS" : overall.tone === "bad" ? "ATTENTION" : "STATUS CHECK"}</div>
+            <h2>{loading && !data ? "Checking services…" : overall.title}</h2>
+            <p>{data?.error ?? overall.detail}</p>
           </div>
-          <div className="ft-status-history">
-            <div className="ft-status-history-line"><span className={overall.tone}/></div>
-            <div className="ft-status-history-meta"><span>Live monitor connection</span><span>{data?.configured ? "Connected to UptimeRobot" : "Waiting for configuration"}</span></div>
-          </div>
+          <div className="ft-status-hero-symbol"><Activity size={34}/></div>
+          <div className="ft-status-hero-bottom"><span><i/> Auto-refresh every 60 seconds</span><span>Updated {updated}</span></div>
         </section>
 
-        <div className="ft-status-section-head">
-          <div><span className="ft-status-kicker">MONITORED ENDPOINTS</span><h2>Live service checks</h2></div>
-          <p>Each status below comes from its own monitor-specific, read-only API key.</p>
-        </div>
+        <div className="ft-status-list-heading"><div><span>MONITORING</span><h2>Services</h2></div><span className="ft-status-count">{data?.monitors?.length ?? 0} MONITORS</span></div>
 
-        <div className="ft-status-services">
+        <section className="ft-status-monitor-list">
           {data?.monitors?.length ? data.monitors.map((monitor) => (
-            <article className="ft-status-service" key={monitor.name}>
-              <div className="ft-status-service-icon">{monitor.name.includes("Sign-in") ? <LockKeyhole size={18}/> : <Globe2 size={18}/>}</div>
-              <div className="ft-status-service-copy"><h3>{monitor.name}</h3><p>{monitor.uptime7d ? monitor.uptime7d + "% uptime over 7 days" : "Uptime history not returned" }{monitor.uptime30d ? " · " + monitor.uptime30d + "% over 30 days" : ""}</p></div>
-              <span className={"ft-status-untracked " + statusTone(monitor.status)}><span/>{monitor.statusLabel}</span>
+            <article className="ft-status-monitor-row" key={monitor.name}>
+              <div className="ft-status-monitor-icon">{monitor.name.toLowerCase().includes("auth") || monitor.name.toLowerCase().includes("sign") ? <LockKeyhole size={17}/> : <Globe2 size={17}/>}</div>
+              <div className="ft-status-monitor-name"><h3>{monitor.name}</h3><span>{monitor.uptime7d ? monitor.uptime7d + "% uptime · 7 days" : "Uptime history unavailable"}</span></div>
+              <div className="ft-status-monitor-uptime"><span>30 DAY</span><strong>{monitor.uptime30d ? monitor.uptime30d + "%" : "—"}</strong></div>
+              <div className={"ft-status-monitor-state " + tone(monitor.status)}><i/>{monitor.statusLabel}</div>
             </article>
           )) : (
-            <div className="ft-status-empty">
-              <div className="ft-status-service-icon"><Activity size={18}/></div>
-              <div><h3>{loading ? "Connecting to monitors" : "No live monitor data yet"}</h3><p>{data?.error ?? "Add both private API keys to Vercel to start displaying verified status."}</p></div>
-            </div>
+            <div className="ft-status-monitor-empty"><Activity size={19}/><span>{loading ? "Connecting to monitors…" : data?.error ?? "Monitor data is not available yet."}</span></div>
           )}
-        </div>
-
-        <div className="ft-status-section-head ft-status-subhead">
-          <div><span className="ft-status-kicker">PRODUCT AREAS</span><h2>Inside FinTrack</h2></div>
-          <p>These features are part of the product and are not individually monitored by the current setup.</p>
-        </div>
-        <div className="ft-status-services ft-status-product-services">
-          {serviceRows.map((service) => {
-            const Icon = service.icon;
-            return <article className="ft-status-service" key={service.name}><div className="ft-status-service-icon"><Icon size={18}/></div><div className="ft-status-service-copy"><h3>{service.name}</h3><p>{service.detail}</p></div><span className="ft-status-untracked"><span/> Not monitored</span></article>;
-          })}
-        </div>
-
-        <section className="ft-status-transparency">
-          <div className="ft-status-transparency-icon"><ShieldCheck size={19}/></div>
-          <div><h3>Honest by design</h3><p>Uptime percentages and service states are shown only when returned by UptimeRobot. If a monitor can't be reached, FinTrack will say so instead of guessing.</p></div>
         </section>
 
-        <div className="ft-status-bottom-cta">
-          <div><span className="ft-status-kicker">YOUR FINANCES, IN FOCUS</span><h2>Back to your finances.</h2><p>Open your private FinTrack workspace.</p></div>
-          <Link href="/auth" className="ft-status-primary">Open FinTrack <ArrowUpRight size={16}/></Link>
-        </div>
+        <div className="ft-status-footnote"><ShieldCheck size={15}/><span>Live status supplied by UptimeRobot</span><span className="ft-status-footnote-sep">·</span><span>Last checked {updated}</span></div>
       </section>
 
-      <footer className="ft-status-footer">
-        <Link href="/" className="ft-status-brand"><span className="ft-status-mark">F</span><span>FinTrack<span className="ft-status-dot">.</span></span></Link>
-        <span>© {new Date().getFullYear()} FINTRACK</span>
-        <span>Made with <b>♥</b> by Arpan.</span>
-      </footer>
+      <footer className="ft-status-premium-footer"><Link href="/" className="ft-status-brand"><span className="ft-status-mark">F</span><span>FinTrack<span className="ft-status-dot">.</span></span></Link><span>Made with <b>♥</b> by Arpan.</span></footer>
     </main>
   );
 }
