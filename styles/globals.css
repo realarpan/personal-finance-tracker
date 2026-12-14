@@ -904,3 +904,67 @@ html[data-theme="light"] .marketing-shell,html[data-theme="light"] .uptime-shell
 @media(max-width:900px){.premium-footer-top{grid-template-columns:.8fr 1.2fr;gap:38px}.premium-footer-links{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:center;gap:18px}.premium-footer-links>strong{width:100%}}
 @media(max-width:650px){.marketing-nav{height:70px}.marketing-signin{min-height:38px;padding:0 13px;font-size:12px}.marketing-nav-cta{min-height:38px;padding:0 13px;font-size:12px}.premium-footer{padding:48px 20px 22px}.premium-footer-top{grid-template-columns:1fr;gap:38px;padding-bottom:38px}.premium-footer-brand p{margin-bottom:20px}.premium-footer-links{grid-column:auto;gap:15px 20px}.premium-footer-bottom{align-items:flex-start;flex-direction:column;gap:13px;font-size:8px}.marketing-preview{animation:none}}
 @media(prefers-reduced-motion:reduce){.marketing-shell *,.marketing-shell *:before,.marketing-shell *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+
+/* FinTrack service status page */
+.ft-status-page{min-height:100vh;background:var(--m-bg,#080b09);color:var(--m-text,#f3f7f3);position:relative;overflow:hidden}
+.ft-status-page:before{content:"";position:absolute;inset:0 0 auto;height:560px;pointer-events:none;background:radial-gradient(ellipse at 50% -22%,rgba(105,177,126,.13),transparent 65%)}
+.ft-status-header,.ft-status-main,.ft-status-footer{position:relative;z-index:1}
+.ft-status-header{border-bottom:1px solid rgba(255,255,255,.055);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+.ft-status-nav{max-width:1180px;height:82px;margin:auto;padding:0 28px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.ft-status-brand{display:inline-flex;align-items:center;gap:10px;color:var(--m-text,#f3f7f3);font-size:17px;font-weight:780;letter-spacing:-.7px}
+.ft-status-mark{width:31px;height:31px;display:grid;place-items:center;border:1px solid rgba(125,190,145,.32);border-radius:10px;background:linear-gradient(145deg,rgba(116,190,139,.2),rgba(116,190,139,.04));color:#9ed6ac;font-size:16px;font-weight:850;box-shadow:inset 0 1px rgba(255,255,255,.12),0 0 24px rgba(91,175,121,.09)}
+.ft-status-dot{color:#8bc99b}
+.ft-status-navlinks{display:flex;align-items:center;gap:7px;padding:5px;border:1px solid rgba(255,255,255,.07);border-radius:999px;background:rgba(255,255,255,.025)}
+.ft-status-navlinks a{padding:9px 15px;border-radius:999px;color:var(--m-muted,#929b95);font-size:12px;font-weight:650;transition:all .2s}
+.ft-status-navlinks a:hover,.ft-status-navlinks a.active{color:var(--m-text,#f3f7f3);background:rgba(255,255,255,.085)}
+.ft-status-account{display:inline-flex;align-items:center;gap:8px;padding:11px 17px;border:1px solid rgba(135,199,151,.25);border-radius:999px;background:linear-gradient(135deg,rgba(113,184,133,.18),rgba(113,184,133,.07));color:#b6e4c0;font-size:12px;font-weight:750;transition:transform .2s,border-color .2s}
+.ft-status-account:hover{transform:translateY(-2px);border-color:rgba(135,199,151,.48)}
+.ft-status-main{max-width:1180px;margin:0 auto;padding:72px 28px 88px}
+.ft-status-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;padding-bottom:34px;border-bottom:1px solid rgba(255,255,255,.07)}
+.ft-status-eyebrow,.ft-status-kicker{display:inline-flex;align-items:center;gap:9px;color:#91cba0;font-size:10px;font-weight:800;letter-spacing:1.7px}
+.ft-status-heading h1{margin:17px 0 10px;font-size:clamp(38px,5vw,58px);line-height:1.02;letter-spacing:-2.8px;font-weight:760}
+.ft-status-heading h1 em,.ft-status-section-head h2 em{font-style:normal;color:#91c99f}
+.ft-status-heading>div>p{margin:0;color:var(--m-muted,#9ba39d);font-size:14px;line-height:1.7}
+.ft-status-help{display:inline-flex;align-items:center;gap:8px;padding:11px 15px;border:1px solid rgba(255,255,255,.09);border-radius:12px;color:var(--m-muted,#a0aaa3);font-size:12px;white-space:nowrap;background:rgba(255,255,255,.025);transition:all .2s}
+.ft-status-help:hover{color:var(--m-text,#fff);border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.05)}
+.ft-status-overview{margin-top:27px;padding:28px;border:1px solid rgba(255,255,255,.085);border-radius:22px;background:linear-gradient(135deg,rgba(255,255,255,.045),rgba(255,255,255,.018));box-shadow:0 20px 65px rgba(0,0,0,.15),inset 0 1px rgba(255,255,255,.045)}
+.ft-status-overview-top{display:flex;align-items:flex-start;gap:17px}
+.ft-status-pulse,.ft-status-transparency-icon{width:43px;height:43px;flex:0 0 43px;display:grid;place-items:center;border:1px solid rgba(135,199,151,.2);border-radius:14px;background:rgba(110,180,130,.1);color:#9bd5a8}
+.ft-status-overview-copy{flex:1;min-width:0}
+.ft-status-label{color:var(--m-muted,#8f9b92);font-size:9px;font-weight:800;letter-spacing:1.5px}
+.ft-status-overview-copy h2{margin:7px 0 8px;font-size:21px;letter-spacing:-.6px;font-weight:720}
+.ft-status-overview-copy p{max-width:690px;margin:0;color:var(--m-muted,#9ba39d);font-size:13px;line-height:1.75}
+.ft-status-pill,.ft-status-untracked{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;padding:8px 11px;border:1px solid rgba(219,174,100,.18);border-radius:999px;background:rgba(219,174,100,.07);color:#d9bb88;font-size:10px;font-weight:700}
+.ft-status-pill span,.ft-status-untracked span{width:6px;height:6px;border-radius:50%;background:#cba96f;box-shadow:0 0 10px rgba(203,169,111,.4)}
+.ft-status-history{margin-top:28px;padding-top:20px;border-top:1px solid rgba(255,255,255,.065)}
+.ft-status-history-line{height:7px;border-radius:99px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.075) 0 18px,transparent 18px 21px);overflow:hidden}
+.ft-status-history-line span{display:block;width:100%;height:100%;background:linear-gradient(90deg,rgba(137,195,151,.08),rgba(137,195,151,.025))}
+.ft-status-history-meta{display:flex;justify-content:space-between;gap:15px;margin-top:10px;color:var(--m-muted,#87918a);font-size:10px}
+.ft-status-section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;margin:52px 0 18px}
+.ft-status-section-head h2{margin:9px 0 0;font-size:24px;letter-spacing:-.8px}
+.ft-status-section-head>p{max-width:400px;margin:0;color:var(--m-muted,#929c95);font-size:12px;line-height:1.7}
+.ft-status-services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ft-status-service{display:flex;align-items:center;gap:14px;min-width:0;padding:18px;border:1px solid rgba(255,255,255,.065);border-radius:16px;background:rgba(255,255,255,.022);transition:transform .22s,border-color .22s,background .22s}
+.ft-status-service:hover{transform:translateY(-2px);border-color:rgba(137,195,151,.19);background:rgba(255,255,255,.04)}
+.ft-status-service-icon{width:39px;height:39px;flex:0 0 39px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.075);border-radius:12px;background:rgba(255,255,255,.035);color:#a6d4b0}
+.ft-status-service-copy{flex:1;min-width:0}
+.ft-status-service-copy h3{margin:0 0 5px;font-size:13px;font-weight:720}
+.ft-status-service-copy p{margin:0;color:var(--m-muted,#929c95);font-size:11px}
+.ft-status-untracked{padding:7px 9px;border-color:rgba(255,255,255,.08);background:rgba(255,255,255,.025);color:var(--m-muted,#9ba39d);font-size:9px}
+.ft-status-untracked span{background:#858e88;box-shadow:none}
+.ft-status-transparency{display:flex;align-items:flex-start;gap:15px;margin-top:25px;padding:21px;border:1px solid rgba(137,195,151,.13);border-radius:17px;background:linear-gradient(110deg,rgba(104,176,125,.075),rgba(255,255,255,.018))}
+.ft-status-transparency-icon{width:38px;height:38px;flex-basis:38px;border-radius:12px}
+.ft-status-transparency h3{margin:1px 0 6px;font-size:13px}
+.ft-status-transparency p{max-width:850px;margin:0;color:var(--m-muted,#9ba39d);font-size:12px;line-height:1.7}
+.ft-status-bottom-cta{display:flex;align-items:center;justify-content:space-between;gap:25px;margin-top:58px;padding:27px 29px;border:1px solid rgba(255,255,255,.08);border-radius:20px;background:radial-gradient(ellipse at 80% 0%,rgba(112,183,132,.11),transparent 55%),rgba(255,255,255,.025)}
+.ft-status-bottom-cta h2{margin:8px 0 5px;font-size:23px;letter-spacing:-.7px}
+.ft-status-bottom-cta p{margin:0;color:var(--m-muted,#9ba39d);font-size:12px}
+.ft-status-primary{display:inline-flex;align-items:center;gap:9px;padding:13px 18px;border:1px solid rgba(139,201,154,.3);border-radius:12px;background:linear-gradient(135deg,#9bd5a8,#6eaa7e);color:#102017;font-size:12px;font-weight:800;white-space:nowrap;box-shadow:0 8px 28px rgba(92,162,111,.15);transition:transform .2s,box-shadow .2s}
+.ft-status-primary:hover{transform:translateY(-2px);box-shadow:0 13px 32px rgba(92,162,111,.23)}
+.ft-status-footer{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:100px;padding:25px max(28px,calc((100vw - 1180px)/2));border-top:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.012);color:var(--m-muted,#89938c);font-size:10px}
+.ft-status-footer .ft-status-brand{font-size:14px}
+.ft-status-footer .ft-status-mark{width:27px;height:27px;border-radius:8px;font-size:14px}
+.ft-status-footer b{color:#91c99f}
+@media(max-width:700px){.ft-status-nav{height:70px;padding:0 18px}.ft-status-navlinks{gap:0}.ft-status-navlinks a{padding:8px 10px;font-size:10px}.ft-status-account{padding:9px 12px;font-size:11px}.ft-status-main{padding:49px 18px 65px}.ft-status-heading{align-items:flex-start;flex-direction:column;gap:18px}.ft-status-heading h1{font-size:43px}.ft-status-overview{padding:21px}.ft-status-overview-top{flex-wrap:wrap}.ft-status-pill{margin-left:60px}.ft-status-section-head{align-items:flex-start;flex-direction:column;gap:9px;margin-top:40px}.ft-status-services{grid-template-columns:1fr}.ft-status-bottom-cta{align-items:flex-start;flex-direction:column;padding:23px}.ft-status-footer{padding:23px 18px;flex-wrap:wrap}.ft-status-footer .ft-status-brand{width:100%}}
+@media(max-width:420px){.ft-status-navlinks a:first-child{display:none}.ft-status-navlinks a{padding:8px}.ft-status-brand{font-size:15px}.ft-status-account{gap:5px;padding:9px}.ft-status-overview-copy h2{font-size:18px}.ft-status-service{gap:10px;padding:14px}.ft-status-untracked{font-size:8px;padding:6px 7px}}
