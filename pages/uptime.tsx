@@ -26,6 +26,7 @@ function formatAxisTime(unix: number) {
   return new Date(unix * 1000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
 }
 function ResponseChart({ points, id }: { points: Point[]; id: string }) {
+  const [hovered, setHovered] = useState<{ index: number; x: number; y: number } | null>(null);
   const valid = points.filter((p) => Number.isFinite(p.value) && p.value >= 0).sort((a, b) => a.time - b.time);
   if (valid.length < 2) return <div className="ft-status-chart-empty"><Activity size={19}/><span>Response history is building. New measurements will appear here as checks arrive.</span></div>;
   const values = valid.map((p) => p.value);
@@ -48,7 +49,16 @@ function ResponseChart({ points, id }: { points: Point[]; id: string }) {
   return (
     <div className="ft-status-chart-wrap">
       <div className="ft-status-chart-legend"><span><i/> Response time</span><span>Latest sample · {formatTime(latest.time)}</span></div>
-      <svg className="ft-status-chart" viewBox="0 0 1000 220" preserveAspectRatio="none" role="img" aria-label={"Response time chart for " + id + " over the last 24 hours"}>
+      <div className="ft-status-chart-interactive" onMouseLeave={() => setHovered(null)}>
+      <svg className="ft-status-chart" viewBox="0 0 1000 220" preserveAspectRatio="none" role="img" aria-label={"Interactive response time chart for " + id + " over the last 24 hours"} onMouseMove={(event) => {
+        const rect = event.currentTarget.getBoundingClientRect();
+        const viewX = ((event.clientX - rect.left) / rect.width) * 1000;
+        let nearest = 0;
+        let distance = Infinity;
+        coords.forEach((point, index) => { const next = Math.abs(point.x - viewX); if (next < distance) { distance = next; nearest = index; } });
+        const point = coords[nearest];
+        setHovered({ index: nearest, x: (point.x / 1000) * 100, y: (point.y / 220) * 100 });
+      }}>
         <defs>
           <linearGradient id={gradientId} x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stopColor="#91d5a1" stopOpacity=".34"/><stop offset="72%" stopColor="#69bd82" stopOpacity=".08"/><stop offset="100%" stopColor="#69bd82" stopOpacity="0"/></linearGradient>
           <filter id={gradientId + "-glow"} x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
@@ -60,12 +70,14 @@ function ResponseChart({ points, id }: { points: Point[]; id: string }) {
         })}
         <path d={area} fill={"url(#" + gradientId + ")"} />
         <path d={line} fill="none" stroke="#8ed69e" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" filter={"url(#" + gradientId + "-glow)"}/>
-        <line x1={last.x} x2={last.x} y1="15" y2="181" stroke="rgba(142,214,158,.42)" strokeDasharray="4 6"/>
-        {coords.map((p, i) => <circle key={i} cx={p.x} cy={p.y} r={i === coords.length - 1 ? 5 : 2.1} fill={i === coords.length - 1 ? "#d4f5d8" : "#8ed69e"} opacity={i === coords.length - 1 ? 1 : .48}><title>{formatTime(p.point.time)} · {Math.round(p.point.value)} ms</title></circle>)}
+        {hovered && <line x1={coords[hovered.index].x} x2={coords[hovered.index].x} y1="12" y2="182" stroke="rgba(190,235,196,.65)" strokeDasharray="4 5"/>}
+        {coords.map((p, i) => <circle key={i} cx={p.x} cy={p.y} r={hovered?.index === i ? 7 : i === coords.length - 1 ? 5 : 2.1} fill={hovered?.index === i ? "#effff0" : i === coords.length - 1 ? "#d4f5d8" : "#8ed69e"} opacity={hovered?.index === i || i === coords.length - 1 ? 1 : .48}><title>{formatTime(p.point.time)} · {Math.round(p.point.value)} ms</title></circle>)}
         <text x="58" y="207" fill="#78877d" fontSize="12">{formatAxisTime(valid[0].time)}</text>
         <text x="514" y="207" fill="#78877d" fontSize="12" textAnchor="middle">{formatAxisTime(valid[Math.floor(valid.length / 2)].time)}</text>
         <text x="970" y="207" fill="#a8b7ac" fontSize="12" textAnchor="end">Latest</text>
       </svg>
+      {hovered && <div className="ft-status-chart-tooltip" style={{ left: Math.min(82, Math.max(4, hovered.x)) + "%", top: Math.max(2, hovered.y - 5) + "%" }}><strong>{Math.round(valid[hovered.index].value)} ms</strong><span>{formatTime(valid[hovered.index].time)}</span></div>}
+      </div>
       <div className="ft-status-chart-summary">
         <div><small>LOWEST</small><strong>{Math.round(min)} <em>ms</em></strong></div>
         <div><small>AVERAGE SAMPLE</small><strong>{avg} <em>ms</em></strong></div>
