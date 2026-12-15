@@ -104,19 +104,7 @@ export default function Uptime() {
           <p>{data?.error ?? overall.detail}</p>
           <div className="ft-status-overview-status"><span className="ft-status-overview-status-icon">{overall.tone === "good" ? <CheckCircle2 size={17}/> : overall.tone === "bad" ? <AlertCircle size={17}/> : <Activity size={17}/>}</span><div><strong>{overall.title}</strong><small>{data?.monitors.length ?? 0} monitored services · Updated {updated}</small></div><button onClick={() => { setLoading(true); void loadStatus(); }} disabled={loading} aria-label="Refresh status"><RefreshCw size={15} className={loading ? "ft-status-spinning" : ""}/></button></div>
         </section>
-
-        <section className="ft-status-incidents">
-          <div className="ft-status-section-title"><h2>Active incidents</h2><span>{incidents.length ? incidents.length + " RECENT" : "CLEAR"}</span></div>
-          {incidents.length ? incidents.slice(0, 4).map((incident, index) => (
-            <article className="ft-status-incident-row" key={incident.monitor + incident.time + index}>
-              <AlertCircle size={17}/><div><strong>{incident.title} · {incident.monitor}</strong><span>{incident.detail} · {formatTime(incident.time)}</span></div>
-            </article>
-          )) : (
-            <div className="ft-status-no-incidents"><CheckCircle2 size={18}/><div><strong>{data?.configured ? "No active incidents" : "Incident data unavailable"}</strong><span>{data?.configured ? "No downtime events are currently reported by the monitors." : data?.error ?? "Waiting for monitor connection."}</span></div></div>
-          )}
-        </section>
-
-        <section className="ft-status-services-section">
+<section className="ft-status-services-section">
           <div className="ft-status-section-title"><h2>Monitored services</h2><span>{data?.monitors.length ?? 0} SERVICES</span></div>
           <div className="ft-status-service-grid">
             {data?.monitors.length ? data.monitors.map((monitor) => (
@@ -129,8 +117,7 @@ export default function Uptime() {
             )) : <div className="ft-status-monitor-empty"><Activity size={19}/><span>{loading ? "Connecting to monitors…" : data?.error ?? "Monitor data is not available yet."}</span></div>}
           </div>
         </section>
-
-        <section className="ft-status-performance">
+<section className="ft-status-performance">
           <div className="ft-status-section-title"><div><h2>Performance</h2><p>Response time · Last 24 hours</p></div><span><Clock3 size={12}/> LIVE DATA</span></div>
           <div className="ft-status-performance-grid">
             {(data?.monitors ?? []).map((monitor) => (
@@ -142,6 +129,22 @@ export default function Uptime() {
             {!data?.monitors.length && <div className="ft-status-chart-empty">Performance history will appear when live monitor data is available.</div>}
           </div>
         </section>
+<section className="ft-status-incidents">
+          <div className="ft-status-section-title"><h2>Active incidents</h2><span>{incidents.length ? incidents.length + " RECENT" : "CLEAR"}</span></div>
+          {incidents.length ? incidents.slice(0, 4).map((incident, index) => (
+            <article className="ft-status-incident-row" key={incident.monitor + incident.time + index}>
+              <AlertCircle size={17}/><div><strong>{incident.title} · {incident.monitor}</strong><span>{incident.detail} · {formatTime(incident.time)}</span></div>
+            </article>
+          )) : (
+            <div className="ft-status-no-incidents"><CheckCircle2 size={18}/><div><strong>{data?.configured ? "No active incidents" : "Incident data unavailable"}</strong><span>{data?.configured ? "No downtime events are currently reported by the monitors." : data?.error ?? "Waiting for monitor connection."}</span></div></div>
+          )}
+        </section>
+
+        __BLOCK_<section className="ft-status-incidents">__
+
+        __BLOCK_<section className="ft-status-services-section">__
+
+        __BLOCK_<section className="ft-status-performance">__
 
         <div className="ft-status-data-note"><ShieldCheck size={14}/><span>Live monitoring by UptimeRobot</span><span>·</span><span>Auto-refreshes every minute</span><span className="ft-status-data-refresh">Last checked {updated}</span></div>
       </section>
