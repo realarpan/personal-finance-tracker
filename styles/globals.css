@@ -1217,3 +1217,49 @@ html[data-theme="light"] .marketing-shell,html[data-theme="light"] .uptime-shell
  .ft-status-service-stats strong{font-size:15px}
  .ft-status-overview-card h1{font-size:28px}
 }
+
+
+/* Status page hierarchy: compact summary, prominent service health and performance */
+.ft-status-dashboard-main{padding-top:34px;max-width:1080px}
+.ft-status-overview-card{min-height:0;padding:19px 23px 17px;border-radius:17px;text-align:left;display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.85fr);align-items:center;column-gap:24px}
+.ft-status-overview-glow{left:12%;top:-245px;transform:none}
+.ft-status-overview-kicker{grid-column:1;font-size:9px;letter-spacing:1.25px}
+.ft-status-overview-card h1{grid-column:1;margin:8px 0 3px;font-size:25px;letter-spacing:-.8px}
+.ft-status-overview-card>p{grid-column:1;font-size:12px;line-height:1.45}
+.ft-status-overview-status{grid-column:2;grid-row:1 / span 3;width:100%;max-width:none;margin:0;padding:12px 13px}
+.ft-status-section-title{margin:30px 1px 14px}
+.ft-status-services-section .ft-status-section-title{margin-top:27px}
+.ft-status-service-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ft-status-service-card{padding:23px 23px 19px;border-radius:19px;background:linear-gradient(145deg,rgba(30,43,33,.52),rgba(255,255,255,.022));border-color:rgba(139,198,151,.12)}
+.ft-status-service-card h3{font-size:18px;margin:15px 0 20px}
+.ft-status-service-stats small{font-size:10px;letter-spacing:.7px;color:#91a095}
+.ft-status-service-stats strong{font-size:21px}
+.ft-status-service-icon{width:42px;height:42px}
+.ft-status-service-state{font-size:13px}
+.ft-status-uptime-track{height:6px;margin-top:20px}
+.ft-status-performance{margin-top:36px}
+.ft-status-performance-grid{gap:16px}
+.ft-status-performance-card{padding:21px 21px 15px;border-radius:18px}
+.ft-status-performance-card-head span{font-size:14px}
+.ft-status-performance-card-head small{font-size:12px}
+.ft-status-performance-card-head strong{font-size:21px}
+.ft-status-chart{height:145px}
+.ft-status-chart-axis{font-size:11px}
+.ft-status-chart-empty{min-height:165px;font-size:13px}
+.ft-status-incidents .ft-status-section-title{margin-top:37px}
+.ft-status-data-note{margin-top:24px}
+@media(max-width:700px){
+ .ft-status-dashboard-main{padding:27px 17px 48px}
+ .ft-status-overview-card{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:19px 18px 16px}
+ .ft-status-overview-card h1{font-size:23px}
+ .ft-status-overview-card>p{font-size:12px}
+ .ft-status-overview-status{width:100%;margin-top:15px}
+ .ft-status-service-grid{grid-template-columns:1fr;gap:12px}
+ .ft-status-service-card{padding:19px}
+ .ft-status-service-card h3{font-size:17px}
+ .ft-status-service-stats strong{font-size:19px}
+ .ft-status-performance-grid{grid-template-columns:1fr;gap:12px}
+ .ft-status-performance-card{padding:18px}
+ .ft-status-chart{height:130px}
+ .ft-status-section-title{margin-top:27px}
+}
