@@ -134,7 +134,7 @@ export default function Uptime() {
           <div className="ft-status-overview-copy"><span className={"ft-status-overview-kicker " + overall.tone}><i/>{loading && !data ? "CHECKING LIVE SERVICES" : "CURRENT SYSTEM STATUS"}</span><h2>{loading && !data ? "Checking your services…" : overall.title}</h2><p>{data?.error ?? overall.detail}</p></div>
           <div className="ft-status-overview-metrics">
             <div><span>HEALTHY SERVICES</span><strong>{data?.monitors.length ? healthyCount + " / " + data.monitors.length : "—"}</strong></div>
-            <div><span>AVG. RESPONSE</span><strong>{avgResponse !== null ? avgResponse + " <em>ms</em>" : "—"}</strong></div>
+            <div><span>AVG. RESPONSE</span><strong>{avgResponse !== null ? <>{avgResponse}<em> ms</em></> : "—"}</strong></div>
             <div className="ft-status-overview-updated"><span><Clock3 size={13}/> LAST CHECK</span><strong>{updated}</strong></div>
           </div>
         </section>
@@ -160,7 +160,7 @@ export default function Uptime() {
           <div className="ft-status-performance-grid">
             {(data?.monitors ?? []).map((monitor, index) => (
               <article className="ft-status-performance-card" key={monitor.name}>
-                <div className="ft-status-performance-card-head"><div><span className="ft-status-performance-index">0{index + 1}</span><div><strong>{monitor.name}</strong><small>Response time · 24 hours</small></div></div><div className="ft-status-performance-current"><small>CURRENT AVG.</small><strong>{monitor.averageResponse !== null ? monitor.averageResponse + " <em>ms</em>" : "—"}</strong></div></div>
+                <div className="ft-status-performance-card-head"><div><span className="ft-status-performance-index">0{index + 1}</span><div><strong>{monitor.name}</strong><small>Response time · 24 hours</small></div></div><div className="ft-status-performance-current"><small>CURRENT AVG.</small><strong>{monitor.averageResponse !== null ? <>{monitor.averageResponse}<em> ms</em></> : "—"}</strong></div></div>
                 <ResponseChart points={monitor.responseTimes} id={monitor.name}/>
               </article>
             ))}
