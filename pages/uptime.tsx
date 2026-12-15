@@ -135,7 +135,7 @@ export default function Uptime() {
           <div className="ft-status-performance-grid">
             {(data?.monitors ?? []).map((monitor) => (
               <article className="ft-status-performance-card" key={monitor.name}>
-                <div className="ft-status-performance-card-head"><div><span>{monitor.name}</span><small>Response time</small></div><strong>{monitor.averageResponse ? monitor.averageResponse + "<escape> </escape>ms" : "—"}</strong></div>
+                <div className="ft-status-performance-card-head"><div><span>{monitor.name}</span><small>Response time</small></div><strong>{monitor.averageResponse ? monitor.averageResponse + " ms" : "—"}</strong></div>
                 <ResponseChart points={monitor.responseTimes}/>
               </article>
             ))}
