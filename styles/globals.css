@@ -1066,3 +1066,78 @@ html[data-theme="light"] .marketing-shell,html[data-theme="light"] .uptime-shell
 @media(max-width:700px){.ft-status-premium .ft-status-nav{height:68px;padding:0 17px}.ft-status-premium .ft-status-navlinks a{padding:8px 9px;font-size:10px}.ft-status-premium .ft-status-navlinks a:first-child{display:none}.ft-status-premium-main{padding:54px 17px 58px}.ft-status-premium-heading{align-items:flex-start;flex-direction:column;margin-bottom:22px}.ft-status-premium-heading h1{font-size:42px}.ft-status-refresh-button{align-self:flex-end;margin-top:-5px}.ft-status-hero-card{min-height:230px;padding:26px 22px 18px;border-radius:21px}.ft-status-hero-content h2{max-width:75%;font-size:25px}.ft-status-hero-content p{max-width:75%}.ft-status-hero-symbol{right:20px;top:75px;width:58px;height:58px;border-radius:18px}.ft-status-hero-symbol svg{width:25px}.ft-status-hero-bottom{margin-top:31px;font-size:9px}.ft-status-monitor-row{gap:10px;padding:14px 13px}.ft-status-monitor-icon{width:34px;height:34px;flex-basis:34px}.ft-status-monitor-name h3{font-size:11px}.ft-status-monitor-name span{font-size:9px}.ft-status-monitor-uptime{padding:0 9px}.ft-status-monitor-state{min-width:82px;font-size:9px}.ft-status-premium-footer{padding:20px 17px 25px}}
 @media(max-width:390px){.ft-status-premium .ft-status-account{font-size:10px;padding:9px 10px}.ft-status-premium .ft-status-brand{gap:7px;font-size:14px}.ft-status-monitor-row{gap:8px}.ft-status-monitor-uptime{display:none}.ft-status-monitor-state{min-width:86px}}
 @media(prefers-reduced-motion:reduce){.ft-status-premium *{animation:none!important;transition:none!important}}
+
+
+/* FinTrack status page — incident timeline and live analytics layout */
+.ft-status-dashboard{background:#080b09;color:#eef4ef}
+.ft-status-dashboard:before{height:900px;background:radial-gradient(ellipse at 50% -10%,rgba(102,173,123,.17),transparent 55%),radial-gradient(ellipse at 95% 28%,rgba(74,122,87,.07),transparent 34%)}
+.ft-status-dashboard-main{max-width:920px;padding-top:46px;padding-bottom:68px}
+.ft-status-overview-card{position:relative;isolation:isolate;overflow:hidden;min-height:210px;padding:30px 32px 22px;border:1px solid rgba(255,255,255,.09);border-radius:22px;background:linear-gradient(135deg,rgba(26,39,30,.94),rgba(17,23,19,.96) 62%,rgba(14,19,16,.96));box-shadow:0 24px 75px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.075);text-align:center}
+.ft-status-overview-card:after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% -10%,rgba(135,202,149,.16),transparent 68%)}
+.ft-status-overview-card.bad:after{background:radial-gradient(ellipse at 50% -10%,rgba(220,112,112,.16),transparent 68%)}
+.ft-status-overview-glow{position:absolute;z-index:-1;width:280px;height:280px;left:50%;top:-225px;transform:translateX(-50%);border-radius:50%;border:1px solid rgba(152,211,164,.13);box-shadow:0 0 0 28px rgba(152,211,164,.018),0 0 0 58px rgba(152,211,164,.012),0 0 90px rgba(105,184,125,.12)}
+.ft-status-overview-kicker{display:inline-flex;align-items:center;gap:8px;color:#9bd5a8;font-size:9px;font-weight:800;letter-spacing:1.8px}
+.ft-status-overview-kicker i{width:6px;height:6px;border-radius:50%;background:#7ac98d;box-shadow:0 0 10px rgba(122,201,141,.7)}
+.ft-status-overview-kicker.bad{color:#e7a1a1}
+.ft-status-overview-kicker.bad i{background:#e47777}
+.ft-status-overview-kicker.muted{color:#aab4ad}
+.ft-status-overview-kicker.muted i{background:#9aa59d;box-shadow:none}
+.ft-status-overview-card h1{margin:14px 0 7px;font-size:clamp(26px,4vw,35px);font-weight:760;letter-spacing:-1.2px}
+.ft-status-overview-card>p{margin:0;color:#96a39a;font-size:11px}
+.ft-status-overview-status{position:relative;display:flex;align-items:center;gap:11px;width:min(100%,520px);margin:23px auto 0;padding:11px 13px;border:1px solid rgba(255,255,255,.08);border-radius:13px;background:rgba(8,12,9,.48);box-shadow:inset 0 1px rgba(255,255,255,.035);text-align:left;backdrop-filter:blur(18px)}
+.ft-status-overview-status-icon{width:29px;height:29px;flex:0 0 29px;display:grid;place-items:center;border-radius:9px;background:rgba(112,194,135,.12);color:#9ed9aa}
+.ft-status-overview-card.bad .ft-status-overview-status-icon{background:rgba(228,119,119,.12);color:#e8a0a0}
+.ft-status-overview-status>div{display:flex;flex:1;flex-direction:column;gap:3px;min-width:0}
+.ft-status-overview-status strong{color:#e9f0eb;font-size:10px;font-weight:720}
+.ft-status-overview-status small{color:#7f8c82;font-size:9px}
+.ft-status-overview-status button{width:29px;height:29px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.08);border-radius:8px;background:rgba(255,255,255,.035);color:#a8b5aa;cursor:pointer}
+.ft-status-overview-status button:hover{background:rgba(255,255,255,.08);color:#fff}
+.ft-status-section-title{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:31px 1px 12px}
+.ft-status-section-title h2{margin:0;color:#edf3ee;font-size:15px;font-weight:730;letter-spacing:-.35px}
+.ft-status-section-title>span,.ft-status-section-title>div+span{display:inline-flex;align-items:center;gap:6px;color:#7f8d82;font-size:8px;font-weight:800;letter-spacing:1.2px}
+.ft-status-section-title p{margin:5px 0 0;color:#77857b;font-size:10px}
+.ft-status-no-incidents,.ft-status-incident-row{display:flex;align-items:center;gap:12px;padding:15px 17px;border:1px solid rgba(255,255,255,.065);border-radius:13px;background:linear-gradient(110deg,rgba(255,255,255,.035),rgba(255,255,255,.018));box-shadow:inset 0 1px rgba(255,255,255,.025)}
+.ft-status-no-incidents>svg{flex:0 0 auto;color:#7ac98d}
+.ft-status-no-incidents>div,.ft-status-incident-row>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.ft-status-no-incidents strong,.ft-status-incident-row strong{color:#e4ece6;font-size:10px;font-weight:700}
+.ft-status-no-incidents span,.ft-status-incident-row span{color:#829087;font-size:9px;line-height:1.5}
+.ft-status-incident-row{margin-bottom:7px}
+.ft-status-incident-row>svg{flex:0 0 auto;color:#e5a0a0}
+.ft-status-service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ft-status-service-card{min-width:0;padding:17px 17px 15px;border:1px solid rgba(255,255,255,.075);border-radius:16px;background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.018));box-shadow:0 13px 34px rgba(0,0,0,.15),inset 0 1px rgba(255,255,255,.035);transition:transform .22s,border-color .22s,background .22s}
+.ft-status-service-card:hover{transform:translateY(-2px);border-color:rgba(143,201,155,.2);background:linear-gradient(145deg,rgba(255,255,255,.06),rgba(255,255,255,.02))}
+.ft-status-service-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ft-status-service-icon{width:32px;height:32px;display:grid;place-items:center;border:1px solid rgba(139,198,151,.15);border-radius:10px;background:rgba(111,177,127,.08);color:#a1d2ac}
+.ft-status-service-state{display:inline-flex;align-items:center;gap:6px;color:#aeb8b0;font-size:9px;font-weight:650}
+.ft-status-service-state i{width:6px;height:6px;border-radius:50%;background:#929c94}
+.ft-status-service-state.good{color:#9bd5a8}
+.ft-status-service-state.good i{background:#78c68b;box-shadow:0 0 8px rgba(120,198,139,.5)}
+.ft-status-service-state.bad{color:#e8a0a0}
+.ft-status-service-state.bad i{background:#e47777;box-shadow:0 0 8px rgba(228,119,119,.5)}
+.ft-status-service-card h3{margin:12px 0 15px;color:#eef4ef;font-size:12px;font-weight:710}
+.ft-status-service-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ft-status-service-stats>div{display:flex;flex-direction:column;gap:5px;min-width:0}
+.ft-status-service-stats small{color:#738077;font-size:7px;font-weight:800;letter-spacing:.75px;white-space:nowrap}
+.ft-status-service-stats strong{color:#dce7de;font-size:14px;font-weight:720;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ft-status-uptime-track{height:4px;margin-top:15px;overflow:hidden;border-radius:20px;background:rgba(255,255,255,.075)}
+.ft-status-uptime-track span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#5eaa72,#a0d9aa);box-shadow:0 0 12px rgba(126,197,140,.35);transition:width .6s ease}
+.ft-status-performance{margin-top:33px}
+.ft-status-performance .ft-status-section-title{margin-bottom:13px}
+.ft-status-performance .ft-status-section-title>span{padding:6px 8px;border:1px solid rgba(135,197,148,.13);border-radius:7px;background:rgba(111,177,127,.055);color:#91c99e}
+.ft-status-performance-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ft-status-performance-card{min-width:0;padding:15px 15px 11px;border:1px solid rgba(255,255,255,.075);border-radius:15px;background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.018));box-shadow:0 12px 32px rgba(0,0,0,.16),inset 0 1px rgba(255,255,255,.035)}
+.ft-status-performance-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:11px}
+.ft-status-performance-card-head>div{display:flex;flex-direction:column;gap:4px}
+.ft-status-performance-card-head span{color:#e5ede7;font-size:10px;font-weight:700}
+.ft-status-performance-card-head small{color:#7e8a81;font-size:8px}
+.ft-status-performance-card-head strong{color:#e1ebe3;font-size:16px;font-weight:740;font-variant-numeric:tabular-nums}
+.ft-status-chart-wrap{width:100%;min-width:0}
+.ft-status-chart{display:block;width:100%;height:94px;overflow:visible}
+.ft-status-chart-axis{display:flex;justify-content:space-between;margin-top:5px;color:#69776e;font-size:8px}
+.ft-status-chart-empty{display:flex;align-items:center;justify-content:center;min-height:112px;padding:15px;border:1px dashed rgba(255,255,255,.09);border-radius:12px;color:#78857c;font-size:10px;text-align:center;line-height:1.5}
+.ft-status-data-note{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:22px;color:#758279;font-size:9px}
+.ft-status-data-note svg{color:#8fc99c}
+.ft-status-data-refresh{margin-left:auto}
+@media(max-width:700px){.ft-status-dashboard-main{padding:34px 17px 55px}.ft-status-overview-card{padding:25px 17px 17px;min-height:190px;border-radius:19px}.ft-status-overview-card h1{font-size:27px}.ft-status-overview-status{margin-top:19px}.ft-status-section-title{margin-top:27px}.ft-status-service-grid,.ft-status-performance-grid{grid-template-columns:1fr}.ft-status-service-card{padding:16px}.ft-status-chart{height:105px}.ft-status-data-refresh{width:100%;margin-left:22px}}
+@media(max-width:390px){.ft-status-service-stats{gap:5px}.ft-status-service-stats small{font-size:6px;letter-spacing:.4px}.ft-status-service-stats strong{font-size:12px}.ft-status-overview-card h1{font-size:24px}}
+@media(prefers-reduced-motion:reduce){.ft-status-dashboard *{animation:none!important;transition:none!important}}
