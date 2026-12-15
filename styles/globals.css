@@ -1455,3 +1455,23 @@ html[data-theme="light"] .marketing-shell,html[data-theme="light"] .uptime-shell
  .ft-status-dashboard.ft-status-next .ft-status-performance-current{align-items:flex-start!important}
  .ft-status-dashboard.ft-status-next .ft-status-chart{height:175px!important}
 }
+
+/* Performance charts: paired layout with precise hover readout */
+.ft-status-dashboard.ft-status-next .ft-status-performance-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch!important;gap:16px!important}
+.ft-status-dashboard.ft-status-next .ft-status-performance-card{min-width:0!important;padding:22px 20px 18px!important}
+.ft-status-dashboard.ft-status-next .ft-status-performance-card-head{grid-template-columns:minmax(0,1fr)!important;gap:14px!important;align-items:start!important}
+.ft-status-dashboard.ft-status-next .ft-status-performance-current{align-items:flex-start!important;min-width:0!important}
+.ft-status-dashboard.ft-status-next .ft-status-performance-current strong{font-size:20px!important}
+.ft-status-dashboard.ft-status-next .ft-status-chart-interactive{position:relative;width:100%;cursor:crosshair;touch-action:pan-y}
+.ft-status-dashboard.ft-status-next .ft-status-chart{height:210px!important;overflow:visible}
+.ft-status-dashboard.ft-status-next .ft-status-chart-tooltip{position:absolute;z-index:5;display:flex;flex-direction:column;gap:4px;min-width:112px;padding:10px 12px;border:1px solid rgba(177,226,185,.25);border-radius:11px;background:rgba(9,18,11,.94);box-shadow:0 12px 30px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.07);backdrop-filter:blur(18px);pointer-events:none;transform:translate(-50%,-100%);white-space:nowrap}
+.ft-status-dashboard.ft-status-next .ft-status-chart-tooltip strong{font:750 16px Manrope,sans-serif;color:#dff7e2}
+.ft-status-dashboard.ft-status-next .ft-status-chart-tooltip span{font-size:10px;color:#a1b4a4}
+.ft-status-dashboard.ft-status-next .ft-status-chart-interactive svg{user-select:none}
+@media(max-width:760px){
+ .ft-status-dashboard.ft-status-next .ft-status-performance-grid{grid-template-columns:1fr!important}
+ .ft-status-dashboard.ft-status-next .ft-status-performance-card{padding:20px 18px 17px!important}
+ .ft-status-dashboard.ft-status-next .ft-status-performance-card-head{grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important}
+ .ft-status-dashboard.ft-status-next .ft-status-performance-current{align-items:flex-end!important}
+ .ft-status-dashboard.ft-status-next .ft-status-chart{height:205px!important}
+}
