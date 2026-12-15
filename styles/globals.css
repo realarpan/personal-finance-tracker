@@ -1415,3 +1415,43 @@ html[data-theme="light"] .marketing-shell,html[data-theme="light"] .uptime-shell
  .ft-status-premium-footer{font-size:10px}
 }
 @media(prefers-reduced-motion:reduce){.ft-status-next *{animation:none!important;transition:none!important}}
+
+/* Status page corrective pass: restore breathing room and readable hierarchy */
+.ft-status-dashboard.ft-status-next .ft-status-overview-metrics{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:0!important}
+.ft-status-dashboard.ft-status-next .ft-status-overview-metrics>div{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:9px!important;min-width:0!important}
+.ft-status-dashboard.ft-status-next .ft-status-overview-metrics span{display:flex!important;align-items:center!important;gap:6px!important;line-height:1.35!important}
+.ft-status-dashboard.ft-status-next .ft-status-overview-metrics strong{display:block!important;line-height:1.2!important;white-space:nowrap!important}
+.ft-status-dashboard.ft-status-next .ft-status-performance-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:18px!important}
+.ft-status-dashboard.ft-status-next .ft-status-performance-card{width:100%!important;min-width:0!important;padding:27px 30px 22px!important}
+.ft-status-dashboard.ft-status-next .ft-status-performance-card-head{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;gap:24px!important}
+.ft-status-dashboard.ft-status-next .ft-status-performance-card-head>div:first-child{min-width:0!important}
+.ft-status-dashboard.ft-status-next .ft-status-performance-card-head>div:first-child>div{min-width:0!important}
+.ft-status-dashboard.ft-status-next .ft-status-performance-card-head strong{font-size:18px!important;line-height:1.35!important;overflow-wrap:anywhere!important}
+.ft-status-dashboard.ft-status-next .ft-status-performance-card-head small{font-size:12px!important;line-height:1.4!important}
+.ft-status-dashboard.ft-status-next .ft-status-performance-current{min-width:120px!important}
+.ft-status-dashboard.ft-status-next .ft-status-performance-current strong{font-size:24px!important;white-space:nowrap!important}
+.ft-status-dashboard.ft-status-next .ft-status-chart{height:260px!important}
+.ft-status-dashboard.ft-status-next .ft-status-chart-legend{font-size:12px!important}
+.ft-status-dashboard.ft-status-next .ft-status-chart-summary{gap:20px!important;padding-top:18px!important}
+.ft-status-dashboard.ft-status-next .ft-status-chart-summary strong{font-size:18px!important}
+.ft-status-dashboard.ft-status-next .ft-status-service-bottom{gap:12px!important}
+.ft-status-dashboard.ft-status-next .ft-status-service-bottom span,.ft-status-dashboard.ft-status-next .ft-status-service-bottom strong{line-height:1.5!important}
+.ft-status-dashboard.ft-status-next .ft-status-service-latency{gap:9px!important}
+.ft-status-dashboard.ft-status-next .ft-status-service-latency strong{margin-left:auto!important}
+.ft-status-dashboard.ft-status-next .ft-status-data-note{line-height:1.6!important}
+@media(max-width:760px){
+ .ft-status-dashboard.ft-status-next .ft-status-performance-card{padding:20px 17px 17px!important}
+ .ft-status-dashboard.ft-status-next .ft-status-performance-card-head{grid-template-columns:minmax(0,1fr) auto!important;gap:12px!important}
+ .ft-status-dashboard.ft-status-next .ft-status-performance-current{min-width:90px!important}
+ .ft-status-dashboard.ft-status-next .ft-status-performance-current strong{font-size:18px!important}
+ .ft-status-dashboard.ft-status-next .ft-status-chart{height:205px!important}
+ .ft-status-dashboard.ft-status-next .ft-status-chart-summary{gap:8px!important}
+ .ft-status-dashboard.ft-status-next .ft-status-chart-summary strong{font-size:15px!important}
+}
+@media(max-width:420px){
+ .ft-status-dashboard.ft-status-next .ft-status-overview-metrics{grid-template-columns:1fr 1fr!important;row-gap:15px!important}
+ .ft-status-dashboard.ft-status-next .ft-status-overview-metrics>div:last-child{grid-column:1/-1!important}
+ .ft-status-dashboard.ft-status-next .ft-status-performance-card-head{grid-template-columns:1fr!important}
+ .ft-status-dashboard.ft-status-next .ft-status-performance-current{align-items:flex-start!important}
+ .ft-status-dashboard.ft-status-next .ft-status-chart{height:175px!important}
+}
