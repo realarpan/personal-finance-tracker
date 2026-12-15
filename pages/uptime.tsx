@@ -140,11 +140,11 @@ export default function Uptime() {
           )}
         </section>
 
-        __BLOCK_<section className="ft-status-incidents">__
+        
 
-        __BLOCK_<section className="ft-status-services-section">__
+        
 
-        __BLOCK_<section className="ft-status-performance">__
+        
 
         <div className="ft-status-data-note"><ShieldCheck size={14}/><span>Live monitoring by UptimeRobot</span><span>·</span><span>Auto-refreshes every minute</span><span className="ft-status-data-refresh">Last checked {updated}</span></div>
       </section>
