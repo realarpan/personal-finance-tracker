@@ -1475,3 +1475,67 @@ html[data-theme="light"] .marketing-shell,html[data-theme="light"] .uptime-shell
  .ft-status-dashboard.ft-status-next .ft-status-performance-current{align-items:flex-end!important}
  .ft-status-dashboard.ft-status-next .ft-status-chart{height:205px!important}
 }
+
+
+/* FinTrack public home: refined liquid-glass finish */
+.marketing-shell{
+  --home-glass:rgba(255,255,255,.055);
+  --home-glass-strong:rgba(255,255,255,.085);
+  --home-glass-line:rgba(225,248,235,.16);
+  --home-mint:#a8e0bd;
+  isolation:isolate;
+  overflow:hidden;
+}
+.marketing-shell .marketing-ambient{opacity:.72;filter:blur(105px);animation:home-drift 18s ease-in-out infinite alternate}
+.marketing-shell .marketing-ambient-two{animation-delay:-8s}
+.marketing-shell .marketing-nav-wrap{background:rgba(9,16,12,.57);backdrop-filter:blur(22px) saturate(145%);-webkit-backdrop-filter:blur(22px) saturate(145%);border-bottom:1px solid rgba(225,248,235,.09);box-shadow:0 12px 36px rgba(0,0,0,.12)}
+.marketing-shell .marketing-nav{position:relative}
+.marketing-shell .marketing-brand{transition:transform .28s ease}
+.marketing-shell .marketing-brand:hover{transform:translateY(-1px)}
+.marketing-shell .marketing-nav-links a,.marketing-shell .marketing-theme,.marketing-shell .marketing-signin{transition:color .22s ease,background .22s ease,border-color .22s ease,transform .22s ease}
+.marketing-shell .marketing-nav-links a:hover{color:var(--home-mint);transform:translateY(-1px)}
+.marketing-shell .marketing-theme{border:1px solid rgba(225,248,235,.1);border-radius:50%;background:var(--home-glass)}
+.marketing-shell .marketing-theme:hover{background:var(--home-glass-strong);transform:rotate(12deg)}
+.marketing-shell .marketing-hero{position:relative}
+.marketing-shell .marketing-hero-copy{animation:home-rise .8s cubic-bezier(.2,.75,.25,1) both}
+.marketing-shell .marketing-preview-wrap{animation:home-rise .95s .1s cubic-bezier(.2,.75,.25,1) both}
+.marketing-shell .marketing-eyebrow i{box-shadow:0 0 14px rgba(146,226,177,.7);animation:home-pulse 2.8s ease-in-out infinite}
+.marketing-shell .marketing-preview{
+  position:relative;isolation:isolate;overflow:hidden;
+  border:1px solid var(--home-glass-line);
+  background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.035) 52%,rgba(132,199,158,.065)),rgba(14,25,18,.72);
+  box-shadow:0 32px 100px rgba(0,0,0,.34),0 0 55px rgba(108,190,137,.1),inset 0 1px rgba(255,255,255,.25);
+  backdrop-filter:blur(28px) saturate(150%);-webkit-backdrop-filter:blur(28px) saturate(150%);
+  transition:transform .45s cubic-bezier(.2,.75,.25,1),box-shadow .45s ease,border-color .45s ease;
+}
+.marketing-shell .marketing-preview:before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,rgba(226,255,235,.72),transparent);opacity:.75;pointer-events:none}
+.marketing-shell .marketing-preview:after{content:"";position:absolute;inset:-80% auto -80% -35%;width:30%;transform:rotate(24deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.08),transparent);animation:home-sheen 11s ease-in-out infinite;pointer-events:none}
+.marketing-shell .marketing-preview-wrap:hover .marketing-preview{transform:translateY(-5px) rotateX(1deg);border-color:rgba(190,243,207,.29);box-shadow:0 40px 110px rgba(0,0,0,.4),0 0 70px rgba(108,190,137,.14),inset 0 1px rgba(255,255,255,.31)}
+.marketing-shell .preview-chart svg path:last-child{stroke-dasharray:900;stroke-dashoffset:900;animation:home-chart-draw 2.2s .45s ease forwards}
+.marketing-shell .preview-float,.marketing-shell .why-chip{border:1px solid rgba(225,248,235,.18);background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.045));backdrop-filter:blur(22px) saturate(145%);-webkit-backdrop-filter:blur(22px) saturate(145%);box-shadow:0 14px 44px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.2)}
+.marketing-shell .preview-float{animation:home-float 5s ease-in-out infinite}
+.marketing-shell .marketing-strip{border-color:rgba(225,248,235,.1);background:linear-gradient(90deg,transparent,rgba(255,255,255,.025),transparent)}
+.marketing-shell .marketing-feature,.marketing-shell .principle-grid article{
+  border:1px solid rgba(225,248,235,.1);
+  background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.018));
+  box-shadow:inset 0 1px rgba(255,255,255,.09);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  transition:transform .35s cubic-bezier(.2,.75,.25,1),border-color .35s ease,background .35s ease,box-shadow .35s ease;
+}
+.marketing-shell .marketing-feature:hover,.marketing-shell .principle-grid article:hover{transform:translateY(-5px);border-color:rgba(178,232,196,.25);background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.025));box-shadow:0 20px 54px rgba(0,0,0,.17),inset 0 1px rgba(255,255,255,.16)}
+.marketing-shell .feature-bars i{transform-origin:bottom;animation:home-bars 1s cubic-bezier(.2,.7,.25,1) both}
+.marketing-shell .feature-bars i:nth-child(2n){animation-delay:.08s}.marketing-shell .feature-bars i:nth-child(3n){animation-delay:.16s}
+.marketing-shell .marketing-primary,.marketing-shell .marketing-nav-cta,.marketing-shell .premium-footer-button{position:relative;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease,filter .25s ease}
+.marketing-shell .marketing-primary:hover,.marketing-shell .marketing-nav-cta:hover,.marketing-shell .premium-footer-button:hover{transform:translateY(-2px);filter:brightness(1.08);box-shadow:0 12px 34px rgba(81,160,112,.27)}
+.marketing-shell .marketing-secondary{transition:color .2s ease,transform .2s ease}.marketing-shell .marketing-secondary:hover{color:var(--home-mint);transform:translateX(3px)}
+.marketing-shell .faq-item button{transition:color .2s ease}.marketing-shell .faq-item button:hover{color:var(--home-mint)}
+.marketing-shell :is(a,button):focus-visible{outline:2px solid rgba(168,224,189,.85);outline-offset:4px}
+@keyframes home-drift{0%{transform:translate3d(-3%,0,0) scale(.95)}100%{transform:translate3d(4%,8%,0) scale(1.12)}}
+@keyframes home-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes home-pulse{0%,100%{opacity:.72;transform:scale(.92)}50%{opacity:1;transform:scale(1.08)}}
+@keyframes home-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes home-sheen{0%,45%{left:-40%;opacity:0}55%{opacity:1}75%,100%{left:130%;opacity:0}}
+@keyframes home-chart-draw{to{stroke-dashoffset:0}}
+@keyframes home-bars{from{transform:scaleY(.05);opacity:.35}to{transform:scaleY(1);opacity:1}}
+@media(max-width:760px){.marketing-shell .marketing-nav-wrap{backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}.marketing-shell .marketing-preview-wrap:hover .marketing-preview{transform:none}}
+@media(prefers-reduced-motion:reduce){.marketing-shell *, .marketing-shell *:before,.marketing-shell *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
