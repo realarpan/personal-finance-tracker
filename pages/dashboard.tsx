@@ -4,7 +4,7 @@ import { useRouter } from "next/router";
 import { motion } from "framer-motion";
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { ArrowDownLeft, ArrowUpRight, Bell, CalendarDays, CircleHelp, CreditCard, Download, LayoutDashboard, LogOut, Menu, Plus, Search, Settings2, Sparkles, Target, TrendingUp, Wallet, X, Sun, Moon, Volume2, VolumeX, Github, UserRound, SlidersHorizontal, ShieldCheck, Palette, Utensils, ShoppingBag, CarFront, House, HeartPulse, GraduationCap, Clapperboard, BriefcaseBusiness, WalletCards, Gift, MoreHorizontal } from "lucide-react";
-import { isSupabaseConfigured, money, supabase, Transaction } from "../lib/supabase";
+import { isSupabaseConfigured, localDateKey, localMonthKey, money, supabase, Transaction } from "../lib/supabase";
 
 type Profile = { display_name?:string; currency?:string };
 function CategoryIcon({ category }: { category: string }) {
@@ -25,9 +25,9 @@ export default function Dashboard() {
   const router=useRouter(); const [user,setUser]=useState<any>(null); const [profile,setProfile]=useState<Profile>({});
   const [transactions,setTransactions]=useState<Transaction[]>([]); const [loading,setLoading]=useState(true);
   const [showAdd,setShowAdd]=useState(false); const [mobileNav,setMobileNav]=useState(false);
-  const [form,setForm]=useState({amount:"",type:"expense",category:"Food & dining",note:"",occurred_on:new Date().toISOString().slice(0,10),payment_method:"UPI"});
+  const [form,setForm]=useState({amount:"",type:"expense",category:"Food & dining",note:"",occurred_on:localDateKey(),payment_method:"UPI"});
   const [saving,setSaving]=useState(false); const [error,setError]=useState("");
-  const [dateOpen,setDateOpen]=useState(false); const [dateValue,setDateValue]=useState(new Date().toISOString().slice(0,10)); const [profileOpen,setProfileOpen]=useState(false); const [settingsOpen,setSettingsOpen]=useState(false); const [notificationsOpen,setNotificationsOpen]=useState(false); const [searchOpen,setSearchOpen]=useState(false); const [query,setQuery]=useState(""); const [theme,setTheme]=useState("dark"); const [sound,setSound]=useState(false); const [profileName,setProfileName]=useState(""); const [currencyChoice,setCurrencyChoice]=useState("INR"); const [profileBusy,setProfileBusy]=useState(false); const [logoutBusy,setLogoutBusy]=useState(false);
+  const [dateOpen,setDateOpen]=useState(false); const [dateValue,setDateValue]=useState(localDateKey()); const [profileOpen,setProfileOpen]=useState(false); const [settingsOpen,setSettingsOpen]=useState(false); const [notificationsOpen,setNotificationsOpen]=useState(false); const [searchOpen,setSearchOpen]=useState(false); const [query,setQuery]=useState(""); const [theme,setTheme]=useState("dark"); const [sound,setSound]=useState(false); const [profileName,setProfileName]=useState(""); const [currencyChoice,setCurrencyChoice]=useState("INR"); const [profileBusy,setProfileBusy]=useState(false); const [logoutBusy,setLogoutBusy]=useState(false);
   useEffect(()=>{const saved=window.localStorage.getItem("moneta-theme")||"dark";setTheme(saved);document.documentElement.dataset.theme=saved;setSound(window.localStorage.getItem("moneta-sound")==="on");},[]);
   useEffect(()=>{ if(!isSupabaseConfigured){setError("Supabase environment variables are missing.");setLoading(false);return;}
     supabase().auth.getSession().then(({data})=>{if(!data.session){router.replace("/auth");return;}setUser(data.session.user);});
@@ -35,15 +35,15 @@ export default function Dashboard() {
     return ()=>subscription.unsubscribe();
   },[router]);
   useEffect(()=>{if(user) load();},[user]);
-  async function load(){setLoading(true);const api=supabase();const [tx,p]=await Promise.all([api.from("transactions").select("*").order("occurred_on",{ascending:false}).limit(100),api.from("profiles").select("display_name,currency").eq("id",user.id).maybeSingle()]);
-    if(tx.error)setError(tx.error.message);else setTransactions(tx.data||[]);if(p.data){setProfile(p.data);setProfileName(p.data.display_name||"");setCurrencyChoice(p.data.currency||"INR");}setLoading(false);}
+  useEffect(()=>{if(router.isReady&&router.query.add==="1"){setShowAdd(true);router.replace("/dashboard",undefined,{shallow:true});}},[router.isReady,router.query.add]);
+  async function load(){setLoading(true);setError("");const api=supabase();try{const [allTx,p]=await Promise.all([(async()=>{const all:Transaction[]=[];for(let from=0;;from+=1000){const {data,error}=await api.from("transactions").select("*").order("occurred_on",{ascending:false}).order("created_at",{ascending:false}).range(from,from+999);if(error)throw error;all.push(...(data||[]));if(!data||data.length<1000)break;}return all;})(),api.from("profiles").select("display_name,currency").eq("id",user.id).maybeSingle()]);if(p.error)throw p.error;setTransactions(allTx);if(p.data){setProfile(p.data);setProfileName(p.data.display_name||"");setCurrencyChoice(p.data.currency||"INR");}}catch(err){setError(err instanceof Error?err.message:"Unable to load your financial data.");}finally{setLoading(false);}}
   const currency=profile.currency||"INR";
-  const month=new Date().toISOString().slice(0,7);
+  const month=localMonthKey();
   const monthly=transactions.filter(t=>t.occurred_on?.startsWith(month));
   const income=monthly.filter(t=>t.type==="income").reduce((a,t)=>a+Number(t.amount),0);
   const expense=monthly.filter(t=>t.type==="expense").reduce((a,t)=>a+Number(t.amount),0);
   const balance=income-expense;
-  const chart=useMemo(()=>Array.from({length:6},(_,i)=>{const d=new Date();d.setMonth(d.getMonth()-5+i);const key=d.toISOString().slice(0,7);const rows=transactions.filter(t=>t.occurred_on?.startsWith(key));return {month:d.toLocaleDateString("en",{month:"short"}),income:rows.filter(t=>t.type==="income").reduce((s,t)=>s+Number(t.amount),0),expense:rows.filter(t=>t.type==="expense").reduce((s,t)=>s+Number(t.amount),0)};}),[transactions]);
+  const chart=useMemo(()=>Array.from({length:6},(_,i)=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-5+i);const key=localMonthKey(d);const rows=transactions.filter(t=>t.occurred_on?.startsWith(key));return {month:d.toLocaleDateString("en",{month:"short"}),income:rows.filter(t=>t.type==="income").reduce((s,t)=>s+Number(t.amount),0),expense:rows.filter(t=>t.type==="expense").reduce((s,t)=>s+Number(t.amount),0)};}),[transactions]);
   const chartTotals=useMemo(()=>({income:chart.reduce((s,m)=>s+m.income,0),expense:chart.reduce((s,m)=>s+m.expense,0)}),[chart]);
   const categoryTotals=useMemo(()=>{const map:Record<string,number>={};monthly.filter(t=>t.type==="expense").forEach(t=>map[t.category]=(map[t.category]||0)+Number(t.amount));return Object.entries(map).sort((a,b)=>b[1]-a[1]).slice(0,4);},[monthly]);
   async function add(e:any){e.preventDefault();setSaving(true);setError("");const {error}=await supabase().from("transactions").insert({...form,amount:Number(form.amount),user_id:user.id});if(error)setError(error.message);else{setShowAdd(false);setForm({...form,amount:"",note:""});await load();}setSaving(false);}
@@ -64,7 +64,7 @@ export default function Dashboard() {
   async function saveProfile(e:any){e.preventDefault();setProfileBusy(true);const {error}=await supabase().from("profiles").update({display_name:profileName,currency:currencyChoice}).eq("id",user.id);if(error)setError(error.message);else{setProfile({...profile,display_name:profileName,currency:currencyChoice});setSettingsOpen(false);}setProfileBusy(false);}
 
   const name=profile.display_name||user?.user_metadata?.name||user?.email?.split("@")[0]||"there";
-  const nav=[["Overview",LayoutDashboard,"/dashboard"],["Transactions",CreditCard,"/transactions"],["Budgets",Wallet,"/budgets"],["Savings goals",Target,"/goals"]];
+  const nav=[["Overview",LayoutDashboard,"/dashboard"],["Transactions",CreditCard,"/transactions"],["Budgets",Wallet,"/budgets"],["Savings goals",Target,"/goals"],["Insights",Sparkles,"/insights"],["Recurring",CalendarDays,"/recurring"],["Calendar",CalendarDays,"/calendar"],["Reports",TrendingUp,"/reports"]];
   return <div className="app-shell">
     <aside className={mobileNav?"sidebar open":"sidebar"}><Link className="brand side-brand" href="/dashboard"><span className="fintrack-symbol" aria-hidden="true"></span> FinTrack<span className="brand-dot">.</span></Link>
       <div className="side-label">WORKSPACE</div><nav className="side-links">{nav.map(([label,Icon,href]:any)=><Link key={label} href={href} className={router.pathname===href?"active":""}><Icon size={17}/>{label}{label==="Transactions"&&<span className="nav-count">{transactions.length}</span>}</Link>)}</nav>
