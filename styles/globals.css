@@ -1824,3 +1824,5 @@ html[data-theme="light"] .pwa-install{background:rgba(250,255,251,.97);color:#26
 
 .receipt-scan-row{display:flex;align-items:center;gap:11px;flex-wrap:wrap;margin-top:14px}.receipt-scan-row small{font-size:10px;line-height:1.5;color:var(--muted,#91a096);flex:1;min-width:130px}
 .receipt-ocr{margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:11px;color:var(--muted,#9aa79e);font-size:10px}.receipt-ocr summary{cursor:pointer;color:#9bd8ae;font-weight:700}.receipt-ocr pre{white-space:pre-wrap;max-height:180px;overflow:auto;font:10px/1.6 ui-monospace,monospace;color:var(--text,#eaf1ec)}
+
+@media(max-width:700px){.shared-mobile-menu{display:grid!important;position:fixed;left:13px;top:12px;z-index:31;width:36px;height:36px;background:rgba(20,29,38,.94)!important;backdrop-filter:blur(16px)}.sidebar.open{z-index:25}.main-area>.topbar{padding-left:60px}.sidebar .side-bottom{position:sticky;bottom:0}}
