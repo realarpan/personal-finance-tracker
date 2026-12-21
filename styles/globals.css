@@ -1839,3 +1839,24 @@ html[data-theme="light"] .pwa-install{background:rgba(250,255,251,.97);color:#26
 .password-visibility:hover{background:rgba(130,199,155,.1);color:#91cda7}
 .security-password-hint{margin:0!important;font-size:10px!important;line-height:1.55;color:var(--muted,#91a096)}
 html[data-theme="light"] .security-password-mask>b{color:#26372c}
+
+/* Account menu: open beside the control that invoked it, never detached at the viewport corner */
+.popover-scrim{z-index:90!important}
+.account-popover{z-index:101!important;max-height:min(440px,calc(100vh - 32px));overflow-y:auto}
+.account-popover.account-popover-sidebar{top:auto!important;right:auto!important;left:24px!important;bottom:88px!important;width:min(350px,calc(100vw - 48px));transform-origin:bottom left;animation:ft-account-rise .2s cubic-bezier(.2,.8,.2,1)}
+.account-popover.account-popover-top{top:62px!important;right:25px!important;left:auto!important;bottom:auto!important;width:290px;transform-origin:top right;animation:ft-account-drop .18s ease-out}
+@keyframes ft-account-rise{from{opacity:0;transform:translateY(9px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes ft-account-drop{from{opacity:0;transform:translateY(-7px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.account-popover.account-popover-sidebar:after{content:"";position:absolute;left:30px;bottom:-7px;width:13px;height:13px;transform:rotate(45deg);border-right:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12);background:inherit}
+html[data-theme="dark"] .account-popover{background:rgba(18,25,35,.97);border-color:rgba(255,255,255,.13);color:#e9eff7;box-shadow:0 24px 75px rgba(0,0,0,.58)}
+/* Keep the entire workspace navigation reachable; reserve the lower rail for account actions */
+.app-shell>.sidebar,.sidebar{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;overflow:hidden}
+.sidebar>.side-brand,.sidebar>.side-label{flex:0 0 auto}
+.sidebar>.side-links{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:12px;scrollbar-width:thin}
+.sidebar>.side-bottom{flex:0 0 auto;position:relative;bottom:auto;margin-top:auto;padding:10px 14px max(14px,env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,rgba(10,14,20,.98) 12%)}
+.sidebar .side-tip{margin-bottom:12px}
+.sidebar .side-user{min-height:58px}
+@media(max-height:900px){.sidebar .side-tip{display:none!important}.sidebar>.side-bottom{padding-top:8px}}
+@media(max-height:700px){.sidebar>.side-links a{min-height:36px;padding-top:7px;padding-bottom:7px}.sidebar>.side-bottom{padding-bottom:8px}.sidebar .side-user{min-height:50px}}
+@media(max-width:700px){.account-popover.account-popover-sidebar{left:12px!important;bottom:82px!important;width:min(350px,calc(100vw - 24px))}.account-popover.account-popover-top{right:12px!important;top:58px!important}}
+@media(prefers-reduced-motion:reduce){.account-popover{animation:none!important}}
