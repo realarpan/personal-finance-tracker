@@ -1826,3 +1826,16 @@ html[data-theme="light"] .pwa-install{background:rgba(250,255,251,.97);color:#26
 .receipt-ocr{margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:11px;color:var(--muted,#9aa79e);font-size:10px}.receipt-ocr summary{cursor:pointer;color:#9bd8ae;font-weight:700}.receipt-ocr pre{white-space:pre-wrap;max-height:180px;overflow:auto;font:10px/1.6 ui-monospace,monospace;color:var(--text,#eaf1ec)}
 
 @media(max-width:700px){.shared-mobile-menu{display:grid!important;position:fixed;left:13px;top:12px;z-index:31;width:36px;height:36px;background:rgba(20,29,38,.94)!important;backdrop-filter:blur(16px)}.sidebar.open{z-index:25}.main-area>.topbar{padding-left:60px}.sidebar .side-bottom{position:sticky;bottom:0}}
+
+/* Security identity: masked password + verified reveal controls for entered credentials */
+.security-password-summary{padding-bottom:15px}
+.security-password-mask{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:5px}
+.security-password-mask>b{font-size:17px;letter-spacing:2px;color:var(--text,#eaf1ec)}
+.password-protected{display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border:1px solid rgba(130,199,155,.2);border-radius:999px;background:rgba(130,199,155,.07);color:#91cda7;font-size:9px;font-weight:750;white-space:nowrap}
+.security-password-summary>p{margin:8px 0 0;font-size:10px;line-height:1.55;color:var(--muted,#91a096)}
+.password-input-wrap{position:relative;display:flex;align-items:center}
+.password-input-wrap>input{padding-right:44px!important}
+.password-visibility{position:absolute;right:7px;top:50%;transform:translateY(-50%);width:31px;height:31px;display:grid;place-items:center;border:0;border-radius:8px;background:transparent;color:var(--muted,#95a197);cursor:pointer}
+.password-visibility:hover{background:rgba(130,199,155,.1);color:#91cda7}
+.security-password-hint{margin:0!important;font-size:10px!important;line-height:1.55;color:var(--muted,#91a096)}
+html[data-theme="light"] .security-password-mask>b{color:#26372c}
